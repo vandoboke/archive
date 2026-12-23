@@ -1,0 +1,164 @@
+// Builds the shared header/footer and the lists from the files in content/.
+(function () {
+  // el("a", {class: "x", href: "y"}, child, ...): falsy children are skipped.
+  function el(tag, attrs, ...children) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+    node.append(...children.filter(Boolean));
+    return node;
+  }
+
+  const here = location.pathname.split("/").pop() || "index.html";
+  const section = document.body.dataset.section || here;
+
+  document.body.prepend(el("header", { class: "site-header" },
+    el("a", { class: "site-name", href: "index.html" }, SITE.name),
+    el("nav", { "aria-label": "Main" }, ...SITE.menu.map(m =>
+      el("a", m.page === section ? { href: m.page, "aria-current": "page" } : { href: m.page }, m.label)))));
+
+  if (!document.body.classList.contains("home")) {
+    document.body.append(el("footer", { class: "site-footer" },
+      el("span", { class: "mono" }, `Last updated: ${SITE.updated} — subject to continuous revision`),
+      el("span", {}, el("a", { href: "about.html" }, "Contact"), el("a", { href: SITE.instagram }, "Instagram"))));
+  }
+
+  // "*Name*, ed. X" -> <i>Name</i>, ed. X
+  function italics(text) {
+    return text.split("*").map((part, i) => part && (i % 2 ? el("i", {}, part) : part));
+  }
+
+  // "A · B" -> A <span class="dot">·</span> B, so the separator stays visible in small text
+  function dots(text) {
+    return text.split(" · ").flatMap((part, i) => i ? ["\u00a0", el("span", { class: "dot" }, "·"), " " + part] : [part]);
+  }
+
+  function table(target, headings, rows) {
+    target.append(
+      el("div", { class: "row head" }, ...headings.map(h => el("span", {}, h))),
+      ...rows);
+  }
+
+  const exhibitions = document.getElementById("exhibition-list");
+  if (exhibitions) {
+    table(exhibitions, ["No.", "Year", "Title", "Format", "Artists", "Venue"], EXHIBITIONS.map(x =>
+      el(x.page ? "a" : "div", x.page ? { class: "row", href: x.page } : { class: "row" },
+        el("span", {}, x.no),
+        el("span", {}, x.year),
+        el("span", {}, el("span", { class: "title" }, x.title), x.note && el("em", {}, ...dots(x.note))),
+        el("span", { class: "format" }, x.format),
+        el("span", { class: "artists" }, x.artists),
+        el("span", { class: "place" }, x.venue))));
+  }
+
+  const writings = document.getElementById("writing-list");
+  if (writings) {
+    table(writings, ["No.", "Year", "Title", "Format", "Publication", "Publisher"], WRITINGS.map(w =>
+      el("div", { class: "row" },
+        el("span", {}, w.no),
+        el("span", {}, w.year),
+        el("span", { class: "title" }, w.link ? el("a", { href: w.link }, w.title) : w.title, w.link && (/^https?:/.test(w.link) ? " ↗" : " →")),
+        el("span", { class: "format" }, w.format),
+        el("span", {}, ...italics(w.publication || "N/A")),
+        el("span", { class: "place" }, w.publisher))));
+  }
+
+  // About: số chữ dưới bio, tự tính
+  const bioStatus = document.getElementById("bio-status");
+  if (bioStatus) {
+    const words = document.querySelector(".bio .page").textContent.trim().split(/\s+/).length;
+    bioStatus.textContent = `${words} words`;
+  }
+
+  // Trang triển lãm: tổng số ảnh trong bảng thông tin
+  const photos = document.querySelectorAll(".stack figure img");
+  const facts = document.querySelector(".ex-head .facts");
+  if (facts && photos.length) facts.append(el("dt", {}, "Files"), el("dd", {}, `${photos.length} ${photos.length === 1 ? "image" : "images"}`));
+
+  const projects = document.getElementById("project-list");
+  if (projects) {
+    projects.append(...PROJECTS.map(p =>
+      el(p.page ? "a" : "div", p.page ? { class: "card file", href: p.page } : { class: "card file" },
+        el("div", { class: "bar" }, el("h2", {}, p.title), el("span", {}, p.years)),
+        el("div", { class: "page" },
+          p.image ? el("img", { class: p.fit ? "r32 fit" : "r32", src: p.image, alt: p.title }) : "",
+          p.text ? el("p", {}, p.text) : ""))));
+  }
+
+  // Số mục cạnh tiêu đề trang danh sách
+  const count = document.getElementById("count");
+  const rows = [...document.querySelectorAll("#exhibition-list .row:not(.head), #writing-list .row:not(.head)")];
+  if (count) count.textContent = `${rows.length || document.querySelectorAll("#project-list .card").length} items`;
+
+  // Lọc danh sách Writings và Exhibitions: bấm chữ Year hoặc Format ở dòng đầu bảng để mở menu.
+  // Các lựa chọn tự lấy từ content/. Lựa chọn được ghi vào địa chỉ trang (#format=Essay&year=2025) để bấm Back không bị mất.
+  if (rows.length) {
+    const source = exhibitions ? EXHIBITIONS : WRITINGS;
+    const labels = { year: "Year", format: "Format" };
+    const state = { year: "", format: "" };
+    const values = {
+      year: [...new Set(source.map(x => x.year))].sort().reverse(),
+      format: [...new Set(source.map(x => x.format))].sort()
+    };
+    const saved = new URLSearchParams(location.hash.slice(1));
+    for (const key in state) if (values[key].includes(saved.get(key))) state[key] = saved.get(key);
+    const match = (x, s) => (!s.year || x.year === s.year) && (!s.format || x.format === s.format);
+    const menus = [];
+
+    function close(except) {
+      menus.forEach(m => { if (m !== except) { m.list.hidden = true; m.button.setAttribute("aria-expanded", "false"); } });
+    }
+
+    function update() {
+      rows.forEach((row, i) => { row.hidden = !match(source[i], state); });
+      menus.forEach(({ key, button, items }) => {
+        button.textContent = `${state[key] || labels[key]} ▾`;
+        button.setAttribute("aria-label", `${labels[key]}: ${state[key] || "All"}`);
+        button.classList.toggle("on", !!state[key]);
+        items.forEach(({ item, number, value }) => {
+          const n = source.filter(x => match(x, { ...state, [key]: value })).length;
+          number.textContent = n;
+          item.disabled = !n;
+          item.setAttribute("aria-pressed", state[key] === value);
+        });
+      });
+      const shown = rows.filter(row => !row.hidden).length;
+      count.textContent = shown === rows.length ? `${shown} items` : `${shown} of ${rows.length} items`;
+      const hash = new URLSearchParams(Object.entries(state).filter(([, v]) => v)).toString();
+      try { history.replaceState(null, "", hash ? "#" + hash : location.pathname + location.search); } catch (e) {}
+    }
+
+    const cells = [...rows[0].parentNode.querySelectorAll(".row.head > span")];
+    for (const key of ["year", "format"]) {
+      const cell = cells.find(c => c.textContent === labels[key]);
+      const button = el("button", { type: "button", "aria-expanded": "false" });
+      const items = ["", ...values[key]].map(value => {
+        const number = el("span", {});
+        const item = el("button", { type: "button" }, el("span", {}, value || "All"), number);
+        item.addEventListener("click", () => { state[key] = value; update(); close(); button.focus(); });
+        return { item, number, value };
+      });
+      const list = el("div", { class: "menu", role: "group", "aria-label": labels[key] }, ...items.map(i => i.item));
+      list.hidden = true;
+      const menu = { key, button, list, items };
+      menus.push(menu);
+      button.addEventListener("click", () => {
+        close(menu);
+        list.hidden = !list.hidden;
+        button.setAttribute("aria-expanded", String(!list.hidden));
+      });
+      cell.classList.add("pick");
+      cell.addEventListener("keydown", e => {
+        const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+        if (e.key === "Escape") { close(); button.focus(); }
+        if (!step || list.hidden) return;
+        e.preventDefault();
+        const open = items.map(i => i.item).filter(i => !i.disabled);
+        const at = open.indexOf(document.activeElement);
+        open[at < 0 ? (step > 0 ? 0 : open.length - 1) : (at + step + open.length) % open.length].focus();
+      });
+      cell.replaceChildren(button, list);
+    }
+    document.addEventListener("click", e => { if (!e.target.closest(".pick")) close(); });
+    update();
+  }
+})();

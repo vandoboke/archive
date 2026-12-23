@@ -1,0 +1,294 @@
+:root {
+  --bg: #fff;
+  --slot: #f0f0f0;
+  --ink: #000;
+  --text: #000;
+  --muted: #666;
+  --line: #ccc;
+  --side: max(clamp(64px, 8vw, 120px), calc((100vw - 1216px) / 2));
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; line-height: 1.25; letter-spacing: -0.02em; color: var(--ink); background: var(--bg); }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+h1, h2, p, dl, dd { margin: 0; }
+h1 { font-size: 24px; font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; }
+img { display: block; width: 100%; object-fit: cover; }
+.mono { font-family: "IBM Plex Mono", monospace; }
+.muted { color: var(--muted); }
+.small { font-size: 11px; }
+.label { font-size: 11px; font-weight: 600; text-transform: uppercase; }
+
+/* Header, footer */
+.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; padding: 18px var(--side); border-bottom: 1px solid var(--line); }
+.site-name { font-size: 16px; font-weight: 500; line-height: 1; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 13px; }
+.site-header [aria-current] { text-decoration: underline; text-underline-offset: 5px; }
+.site-footer { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 16px var(--side); border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+.site-footer .mono { font-weight: 400; }
+.site-footer span { display: flex; gap: 18px; }
+main { width: 100%; padding: 28px var(--side) 48px; }
+.stack { display: flex; flex-direction: column; gap: 28px; }
+
+/* Image placeholders: replace <div class="slot …"> with <img class="…"> */
+.slot { width: 100%; background: var(--slot); color: var(--muted); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 400; }
+.r32 { aspect-ratio: 3 / 2; } .r43 { aspect-ratio: 4 / 3; } .r45 { aspect-ratio: 4 / 5; }
+.r11 { aspect-ratio: 1; } .r169 { aspect-ratio: 16 / 9; } .r218 { aspect-ratio: 21 / 8; }
+
+/* Home */
+.home { position: relative; height: 100vh; min-height: 640px; overflow: hidden; background: #000; color: #fff; }
+.home .site-header { position: relative; z-index: 1; border: 0; }
+.home .cover { position: absolute; inset: 0; height: 100%; }
+
+/* Lists: exhibitions, writings */
+.row { display: grid; gap: 2px 16px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12px; line-height: 1.2; }
+#exhibition-list .row { grid-template-columns: 44px 40px minmax(0, 1.8fr) 84px minmax(0, 1.3fr) minmax(0, 1.2fr); column-gap: 21px; }
+#writing-list .row { grid-template-columns: 44px 40px minmax(0, 1.9fr) 110px minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 21px; }
+.row.head { padding-top: 0; padding-bottom: 8px; border-color: var(--ink); font-weight: 600; }
+.row .title { font-weight: 600; }
+.row .title a { text-decoration: underline; text-underline-offset: 3px; }
+.row em { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); }
+.row .dot { margin: 0; font-style: normal; font-weight: 600; color: var(--ink); }
+a.row:hover { text-decoration: none; }
+a.row .title { text-decoration: underline; text-underline-offset: 3px; }
+a.row:hover .title { text-decoration: underline; }
+
+/* Curatorial projects */
+#project-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 32px 20px; }
+.card { display: flex; flex-direction: column; gap: 8px; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.card h2 { font-size: 13px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+.card-head span { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.card p { font-size: 12px; line-height: 1.2; color: var(--text); }
+a.card:hover { text-decoration: none; }
+a.card:hover h2 { text-decoration: underline; }
+
+/* Single project */
+.project { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2.6fr); gap: 24px 36px; padding-top: 24px; padding-bottom: 40px; }
+.project aside { display: flex; flex-direction: column; gap: 14px; }
+.project .body { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.facts { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 12px; font-size: 12px; line-height: 1.2; }
+.facts dt { color: var(--muted); }
+.lead { padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 500; line-height: 1.3; }
+.desc { font-size: 12px; line-height: 1.3; color: var(--text); }
+.credits { padding-top: 12px; border-top: 1px solid var(--line); font-size: 11px; line-height: 1.3; color: var(--muted); }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
+.panels section { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.panels h2 { display: flex; justify-content: space-between; padding-bottom: 3px; border-bottom: 1px solid var(--ink); font-size: 11px; font-weight: 600; text-transform: uppercase; }
+.panels .thumb { display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-weight: 600; line-height: 1.15; }
+.panels small { display: block; font-size: 11px; font-weight: 400; line-height: 1.3; color: var(--muted); }
+.panels .item { display: block; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12px; line-height: 1.2; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid2.tight { gap: 10px; }
+
+/* Single exhibition */
+.ex-head { margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px 48px; }
+.ex-head > div { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px; font-size: 11px; }
+.ex-head .facts { flex: 1 1 540px; font-size: 11px; gap: 2px 14px; }
+
+/* Photos on exhibition pages: each .shots is one row, photos keep their own shape */
+figure { margin: 0; }
+figcaption { margin-top: 6px; max-width: 720px; font-size: 11px; line-height: 1.3; color: var(--muted); }
+.gallery { display: flex; flex-direction: column; gap: 20px; }
+.shots { display: flex; align-items: flex-start; gap: 20px; }
+.shots img { min-width: 0; height: auto; }
+a.u { text-decoration: underline; text-underline-offset: 3px; }
+
+/* About */
+.about { display: grid; grid-template-columns: 192px minmax(0, 600px) max-content; justify-content: center; gap: 28px clamp(28px, 4.5vw, 64px); }
+.about .portrait { display: flex; flex-direction: column; gap: 8px; }
+.about .portrait p { font-size: 11px; line-height: 1.2; }
+.about .bio { max-width: 600px; display: flex; flex-direction: column; gap: 16px; font-size: 12px; line-height: 1.2; color: var(--text); }
+.about .bio h1, .about .bio .first { color: var(--ink); }
+.about .bio h1 { margin-bottom: 8px; }
+.about .bio .first { font-size: 12px; }
+.about span.button { color: var(--muted); }
+.about .contact { display: flex; flex-direction: column; gap: 18px; padding-top: 50px; font-size: 12px; line-height: 1.2; }
+
+/* About trông như các tệp file: thanh tên file ở trên, nội dung trong khung */
+.files { grid-template-columns: 218px minmax(0, 1fr) 218px; gap: 28px clamp(20px, 2.5vw, 32px); align-items: start; }
+.files-head { margin-bottom: 20px; gap: 16px; grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; }
+.files-head span { font-size: 11px; color: var(--muted); }
+.about .file, .file { display: flex; flex-direction: column; gap: 0; max-width: none; border: 1px solid var(--ink); }
+.bar { display: flex; justify-content: space-between; gap: 12px; padding: 7px 12px; border-bottom: 1px solid var(--ink); font-size: 11px; line-height: 1.2; color: var(--ink); }
+.bar span:last-child { color: var(--muted); }
+.files .portrait, .files .bio { align-self: stretch; }
+.status { padding: 6px 12px; border-top: 1px solid var(--line); font-size: 11px; line-height: 1.2; color: var(--muted); }
+.page { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px; }
+.files .bio .page { gap: 16px; padding: 24px 28px 32px; }
+.files .contact { padding-top: 0; gap: 20px; }
+
+/* Cùng kiểu tệp ở các trang khác */
+.card.file { gap: 0; }
+.card .bar { align-items: baseline; }
+.card h2 { font-size: 12px; }
+.card .bar span { white-space: nowrap; }
+a.card.file:hover h2 { text-decoration: none; }
+/* Trang triển lãm: ba tệp artists, exhibition-text, acknowledgement */
+.ex-files { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); gap: 20px; }
+.ex-files.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ex-files .page { gap: 16px; padding: 16px 12px 20px; font-size: 12px; line-height: 1.3; color: var(--text); }
+.panels section { gap: 0; border: 1px solid var(--ink); }
+.panels section > :not(h2) { margin: 0 12px; }
+.panels section > h2 + * { margin-top: 12px; }
+.panels section > :last-child { margin-bottom: 12px; border-bottom: 0; }
+.panels h2 { padding: 7px 12px; font-weight: 400; text-transform: none; }
+
+@media (max-width: 1000px) {
+  :root { --side: 48px; }
+  .files { grid-template-columns: 218px minmax(0, 1fr); }
+  .files .contact { grid-column: 2; }
+}
+@media (max-width: 760px) {
+  :root { --side: 24px; }
+  h1 { font-size: 20px; }
+  .files-head { margin-bottom: 8px; }
+  .ex-head { margin-bottom: 0; }
+  .site-header, .site-footer { padding: 14px var(--side); }
+  .site-header nav { gap: 2px 14px; font-size: 13px; }
+  .project, .about { grid-template-columns: minmax(0, 1fr); }
+  .files .contact { grid-column: auto; }
+  .ex-files, .ex-files.two { grid-template-columns: minmax(0, 1fr); }
+  .about .portrait { width: 192px; }
+  .files .portrait { width: 218px; }
+  .files .bio .page { padding: 16px 14px 20px; }
+  .about .contact { padding-top: 0; }
+  .ex-head > div, .ex-head .facts { flex: 1 1 100%; }
+}
+
+/* Lists: tighter columns in narrow windows, stacked only on phones */
+@media (max-width: 1000px) {
+  .row { gap: 4px 12px; font-size: 11px; }
+  .about .bio, .about .bio .first, .about .contact { font-size: 11px; }
+  #exhibition-list .row { grid-template-columns: 38px 32px minmax(0, 1.8fr) 76px minmax(0, 1.3fr) minmax(0, 1.2fr); column-gap: 14px; }
+  #writing-list .row { grid-template-columns: 38px 32px minmax(0, 1.9fr) 100px minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 14px; }
+}
+@media (max-width: 560px) {
+  .shots:not(.tall) { flex-direction: column; }
+  .shots:not(.tall) img { flex: none !important; }
+  .shots, .gallery { gap: 12px; }
+  .row.head { display: none; }
+  .row { font-size: 12px; }
+  #exhibition-list .row, #writing-list .row { grid-template-columns: 48px minmax(0, 1fr); gap: 3px 12px; }
+  .row > :nth-child(n + 3) { grid-column: 1 / -1; }
+  .row > :empty { display: none; }
+  .row > :nth-child(1), .row > :nth-child(2) { grid-row: 1; }
+  .row > :nth-child(2) { grid-column: 2; }
+  .row > .format { grid-row: 1; grid-column: 2; justify-self: end; }
+  #exhibition-list, #writing-list { border-top: 1px solid var(--ink); }
+}
+
+/* Phones: slightly larger text than on desktop, so it stays readable */
+@media (max-width: 560px) {
+  .row, .desc, .card p, .facts, .panels .item { font-size: 13px; }
+  .row em { font-size: 12px; }
+  .about .bio, .about .bio .first, .about .contact { font-size: 13px; }
+}
+@media (max-width: 560px) {
+  .ex-files .page { font-size: 13px; }
+}
+
+/* Exhibitions, Writings: dòng đang rê chuột có nền đen chữ trắng */
+@media (hover: hover) {
+  #exhibition-list .row:not(.head):hover, #writing-list .row:not(.head):hover { background: var(--ink); box-shadow: -10px 0 var(--ink), 10px 0 var(--ink); color: #fff; }
+  .row:not(.head):hover em, .row:not(.head):hover .dot { color: #fff; }
+}
+
+/* Mục ảnh có tiêu đề trên trang triển lãm (Installation views / Opening / Performance) */
+.shots-sec { display: flex; flex-direction: column; gap: 14px; }
+.shots-sec + .shots-sec { margin-top: 28px; }
+.shots-sec h2 { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; border-bottom: 1px solid var(--ink); font-size: 13px; font-weight: 600; }
+.shots-sec h2 span + span { font-size: 11px; font-weight: 400; color: var(--muted); }
+.sec-note { max-width: 720px; font-size: 12px; line-height: 1.35; }
+
+/* Chương trình chiếu: ảnh phim bên trái, tên và giới thiệu bên phải */
+.films article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 10px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 12px; line-height: 1.35; }
+.films article:first-child { padding-top: 0; }
+.films h3 { margin: 0; font-size: 12px; font-weight: 600; line-height: 1.35; }
+@media (max-width: 760px) { .films article { grid-template-columns: minmax(0, 1fr); font-size: 13px; } .films h3 { font-size: 13px; } }
+.films figure { margin: 0; }
+.films .syn { margin-top: 14px; max-width: 720px; }
+
+/* Bản đồ: hai ảnh cạnh nhau, bấm để xem lớn */
+.maps a { flex: 1; min-width: 0; border: 1px solid var(--ink); }
+.maps img { height: auto; }
+
+video { display: block; width: 100%; background: #000; }
+
+/* Phần đọc thêm trong mỗi buổi chiếu, bấm để mở */
+.more { margin-top: 14px; max-width: 720px; }
+.more summary { cursor: pointer; width: fit-content; text-decoration: underline; text-underline-offset: 3px; }
+.more p { margin-top: 10px; }
+.more p.muted + p { margin-top: 2px; }
+
+/* Video nằm trong hàng ảnh */
+.shots video { min-width: 0; width: 100%; height: auto; }
+/* IN:ACT 2022: chương trình trong hộp exhibition-text */
+.program { width: 100%; }
+.program h3 { font-size: inherit; margin: 20px 0 10px; }
+.program h3:first-child { margin-top: 4px; }
+.program dl { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 8px 12px; margin: 0; }
+.program dd { margin: 0; }
+.program dd p { margin-top: 8px; }
+
+/* Hộp download nằm trên acknowledgement, cùng cột */
+.file-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.file-col .file:first-child { flex: none; }
+.file-col .file:last-child { flex: 1; }
+
+/* Phụ Lục Project */
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.panels .thumb.next { margin-top: 16px; }
+.panels section > h2.sub { margin: 16px 0 0; border-top: 1px solid var(--ink); }
+.panels h2 a { font-weight: 400; }
+.panels img.r32 { width: 100%; object-fit: cover; object-position: center top; }
+@media (max-width: 700px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.panels img.fit { object-fit: contain; background: #edebe3; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1000px) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.panels section > h2.sub + .grid3 { margin-top: 12px; }
+/* Menu lọc ở dòng đầu bảng, trang Writings và Exhibitions */
+.pick { position: relative; }
+.pick button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; white-space: nowrap; }
+.pick > button:hover, .pick > button.on { text-decoration: underline; text-underline-offset: 3px; }
+.menu { position: absolute; z-index: 5; top: calc(100% + 8px); left: -10px; min-width: 190px; padding: 4px 0; border: 1px solid var(--ink); background: #fff; font-weight: 400; }
+.menu button { display: flex; justify-content: space-between; gap: 24px; width: 100%; padding: 5px 10px; text-align: left; }
+.menu button span + span { color: var(--muted); }
+.menu button[aria-pressed="true"] { font-weight: 600; }
+.menu button:disabled { color: #aaa; cursor: default; }
+.menu button:disabled span + span { color: inherit; }
+.menu button:not(:disabled):hover, .menu button:focus-visible { background: var(--ink); color: #fff; }
+.menu button:not(:disabled):hover span + span, .menu button:focus-visible span + span { color: #fff; }
+.menu[hidden], .row[hidden] { display: none; }
+@media (max-width: 760px) { .menu button { padding: 9px 10px; } }
+@media (max-width: 560px) {
+  .row.head { display: flex; gap: 24px; padding: 10px 0; }
+  .row.head > :not(.pick) { display: none; }
+}
+.card img.fit { object-fit: contain; } /* fit: true trong content/projects.js: hiện cả ảnh, không cắt */
+/* Bốn hộp bằng nhau, xếp 2 × 2 */
+.panels.four { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+@media (max-width: 560px) { .panels.four { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; } }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.panels section > .thumb + .item { margin-top: 8px; border-top: 1px solid var(--line); }
+.panels.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 560px) { .panels.two { grid-template-columns: minmax(0, 1fr); } }
+.panels .thumb small.cap { font-size: 11px; }
+
+/* Ngăn đọc thêm nằm sát nhau ngay dưới bài: bấm + để mở */
+.ex-files .page > .more { align-self: stretch; max-width: none; margin: 0 -12px; border-top: 1px solid var(--ink); }
+.ex-files .page > :not(.more) + .more { margin-top: -8px; }
+.ex-files .page > .more + .more { margin-top: -16px; }
+.ex-files .page > .more:last-child { margin-bottom: -21px; border-bottom: 1px solid var(--ink); }
+.ex-files .page > .more > summary { display: flex; justify-content: space-between; gap: 12px; width: auto; padding: 6px 12px; list-style: none; text-decoration: none; }
+.ex-files .page > .more > summary::-webkit-details-marker { display: none; }
+.ex-files .page > .more > summary::after { content: "+"; }
+.ex-files .page > .more[open] > summary::after { content: "−"; }
+.ex-files .page > .more > summary:hover { text-decoration: underline; }
+.ex-files .page > .more > :not(summary) { margin-left: 12px; margin-right: 12px; }
+.ex-files .page > .more > summary + * { margin-top: 6px; }
+.ex-files .page > .more > :last-child:not(summary) { margin-bottom: 18px; }
+.more .thread { margin-top: 20px; font-weight: 600; }
+.more .thread + p { margin-top: 4px; }
+.more.press p + p { margin-top: 6px; }
