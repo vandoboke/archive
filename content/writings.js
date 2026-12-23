@@ -126,6 +126,15 @@ const WRITINGS = [
   {
     no: "W023",
     year: "2023",
+    title: "Nurturing Artistic Frontiers: The Role of Independent Art Spaces in Shaping Vietnam’s Creative Landscape",
+    format: "Essay",
+    publication: "*Vietnam in Motion* Web Dossier",
+    publisher: "Heinrich Böll Stiftung Southeast Asia",
+    link: "https://th.boell.org/en/2023/10/02/indie-art-spaces-vietnam"
+  },
+  {
+    no: "W022",
+    year: "2023",
     title: "White Noise: Three parables + 1 by Alfonse Chiu and Linh Meo",
     format: "Picture book",
     publication: "",
@@ -133,7 +142,7 @@ const WRITINGS = [
     link: "https://drive.google.com/file/d/1gmwjjOEn2Dzy4k9eGI3ducld0q0cd720/view"
   },
   {
-    no: "W022",
+    no: "W021",
     year: "2023",
     title: "White Noise",
     format: "Exhibition text",
@@ -142,7 +151,7 @@ const WRITINGS = [
     link: "https://drive.google.com/file/d/1T_r-onvowTTxriKfYW2x4xycQ8JDtnjD/view"
   },
   {
-    no: "W021",
+    no: "W020",
     year: "2023",
     title: "Tương tương ngộ ngộ cá kho tộ, ngộ ngộ tương tương đậu kho tương",
     format: "Program text",
@@ -151,7 +160,7 @@ const WRITINGS = [
     link: "https://drive.google.com/file/d/19VZjK9K5gw2NgrOoisjZkyMK8WcbQct_/view"
   },
   {
-    no: "W020",
+    no: "W019",
     year: "2022",
     title: "Lê Giang: Future Perfect",
     format: "Exhibition text",
@@ -160,22 +169,13 @@ const WRITINGS = [
     link: "https://drive.google.com/file/d/1OtRGQPRK2s-J3ryJAPn0AxvSSDjDGYiG/view"
   },
   {
-    no: "W019",
+    no: "W018",
     year: "2022",
     title: "Space and Non-space: A reflection",
     format: "Essay",
     publication: "*Check-In 2022*",
     publisher: "Art & Market",
     link: "https://drive.google.com/file/d/1-ypsHJYhTsvCwM2hHYQw3tPwFrrLv_ma/view"
-  },
-  {
-    no: "W018",
-    year: "2022",
-    title: "Nurturing Artistic Frontiers: The Role of Independent Art Spaces in Shaping Vietnam’s Creative Landscape",
-    format: "Essay",
-    publication: "*Vietnam in Motion* Web Dossier",
-    publisher: "Heinrich Böll Stiftung Southeast Asia",
-    link: "https://th.boell.org/en/2023/10/02/indie-art-spaces-vietnam"
   },
   {
     no: "W017",
