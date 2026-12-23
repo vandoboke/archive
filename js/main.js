@@ -69,10 +69,29 @@
     bioStatus.textContent = `${words} words`;
   }
 
-  // Trang triển lãm: tổng số ảnh trong bảng thông tin
-  const photos = document.querySelectorAll(".stack figure img");
+  // Phiếu hồ sơ: dựng từ <dl class="facts"> của trang, thêm số E từ content/exhibitions.js và số tệp đếm được trên trang
   const facts = document.querySelector(".ex-head .facts");
-  if (facts && photos.length) facts.append(el("dt", {}, "Files"), el("dd", {}, `${photos.length} ${photos.length === 1 ? "image" : "images"}`));
+  if (facts) {
+    const entry = typeof EXHIBITIONS === "undefined" ? null : EXHIBITIONS.find(x => x.page === here);
+    const rows = [...facts.querySelectorAll("dt")].map(dt => [dt.textContent, [...dt.nextElementSibling.childNodes]]);
+    const has = name => rows.some(([k]) => k === name);
+    if (!has("Title")) {
+      const h1 = [...document.querySelector("main h1").cloneNode(true).childNodes];
+      rows.push(["Title", entry ? [el("i", {}, ...h1)] : h1]);
+    }
+    if (entry) rows.push(["Ref. no.", [entry.no]]);
+    const photos = document.querySelectorAll(".stack figure img").length;
+    const pdfs = [...document.querySelectorAll(".bar span:last-child")].reduce((n, s) => n + (/^\d+ PDF$/.test(s.textContent) ? parseInt(s.textContent) : 0), 0);
+    const programs = [...document.querySelectorAll(".stack .panels h2")].filter(h => /^Public programs/.test(h.textContent)).reduce((n, h) => n + (parseInt(h.lastElementChild.textContent) || 0), 0);
+    const some = (n, word) => n && `${n} ${word}${n === 1 ? "" : "s"}`;
+    const contents = [some(photos, "image"), some(pdfs, "PDF"), some(document.querySelectorAll("main video").length, "video"), some(programs, "public program")].filter(Boolean).join(", ");
+    if (contents) rows.push(["Contents", [contents]]);
+    const order = ["Ref. no.", "Title", "Dates", "Date", "Year", "Years", "Venue", "Role", "Contents", "Website"];
+    const rank = k => k === "Contents" ? 98 : k === "Website" ? 99 : order.includes(k) ? order.indexOf(k) : 50;
+    const list = rows.filter(([k]) => !(k === "Year" && (has("Dates") || has("Date")))).sort((x, y) => rank(x[0]) - rank(y[0]));
+    facts.replaceWith(el("dl", { class: "record" }, ...list.map(([k, v], i) =>
+      el("div", i === list.length - 1 && list.length % 2 ? { class: "wide" } : {}, el("dt", {}, k), el("dd", {}, ...v)))));
+  }
 
   const projects = document.getElementById("project-list");
   if (projects) {

@@ -292,3 +292,17 @@ video { display: block; width: 100%; background: #000; }
 .more .thread { margin-top: 20px; font-weight: 600; }
 .more .thread + p { margin-top: 4px; }
 .more.press p + p { margin-top: 6px; }
+
+/* ===== Kiểu hồ sơ lưu trữ (nhánh archival-style) ===== */
+
+/* Phiếu hồ sơ ở đầu trang, js/main.js dựng từ <dl class="facts"> */
+.ex-head { display: block; margin-bottom: 0; }
+.ex-head > div { margin-bottom: 20px; }
+.record { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--ink); background: var(--line); font-size: 12px; line-height: 1.3; }
+.record > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); background: var(--bg); }
+.record > .wide { grid-column: 1 / -1; }
+.record dt { padding: 8px 12px; border-right: 1px solid var(--line); color: var(--muted); }
+.record dd { padding: 8px 12px; }
+.record a { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 760px) { .record { grid-template-columns: minmax(0, 1fr); } }
