@@ -175,7 +175,7 @@ const WRITINGS = [
     format: "Essay",
     publication: "*Vietnam in Motion* Web Dossier",
     publisher: "Heinrich Böll Stiftung Southeast Asia",
-    link: "https://drive.google.com/file/d/1bXTu8tH4urEiYrOYC4bk7z5FBo0piNCX/view"
+    link: "https://th.boell.org/en/2023/10/02/indie-art-spaces-vietnam"
   },
   {
     no: "W017",
