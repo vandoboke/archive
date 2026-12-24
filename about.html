@@ -17,44 +17,152 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400;1,600&amp;display=swap">
-<link rel="stylesheet" href="css/style.css?v=306">
+<link rel="stylesheet" href="css/style.css?v=312">
+<style>
+main.nest { --edge: #8a8a8a; display: block; }
+.nest h1 { margin-bottom: 24px; }
+/* Một khung chung, các phần dùng chung đường kẻ */
+.frame { display: grid; grid-template-columns: 176px minmax(0, 1fr) 340px; border: 1px solid var(--ink); font-size: 11px; }
+.nest .frame .bar { margin: 0; }
+.frame .portrait { display: block; margin: 0; }
+.frame .portrait .page { gap: 0; padding: 10px; }
+.frame .portrait img { display: block; width: 100%; }
+.frame .portrait .cap { margin: 6px 0 0; font-size: 10px; line-height: 1.2; color: var(--muted); }
+.frame .bio { display: block; max-width: none; border-left: 1px solid var(--ink); font-size: 12px; line-height: 1.3; color: var(--ink); }
+.frame .bio .page { display: block; padding: 12px 18px 14px; }
+.frame .bio .page p, .about.nest .bio .page .first { margin: 0; font-size: inherit; line-height: inherit; }
+.frame .bio .page p + p { margin-top: 9px; }
+.frame .reach { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 8px 12px; border-top: 1px solid var(--ink); font-size: 11px; line-height: 1.2; color: var(--muted); }
+.frame .reach a, .frame .reach button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; letter-spacing: inherit; cursor: pointer; }
+.frame .reach a:hover, .frame .reach button:hover, .frame .reach button:focus-visible { outline: 0; text-decoration: underline; text-underline-offset: 3px; }
+.frame .reach b { font-weight: 400; }
+.frame .reach span { margin-left: auto; }
+/* Ngăn kéo */
+.props { display: flex; flex-direction: column; padding-top: 7px; border-left: 1px solid var(--ink); }
+.folder { position: relative; font-size: 10.5px; line-height: 1.3; scroll-margin-top: 20px; }
+.folder:last-child { flex: 1; display: flex; flex-direction: column; }
+.folder:last-child .back { flex: 1; }
+.folder h2 { margin: 0; font-size: 10.5px; font-weight: 400; line-height: 1.2; }
+.folder button { position: relative; z-index: 1; display: block; max-width: calc(100% - 26px); margin: 0 0 -1.5px -1px; padding: 3px 2px 3px 12px; border: 1px solid var(--edge); border-width: 1px 0 0 1px; border-radius: 3px 0 0 0; background: #fff; color: var(--ink); font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.folder button::after { content: ""; position: absolute; z-index: -1; top: -1px; bottom: 0; right: -8px; width: 16px; border: 1px solid var(--edge); border-width: 1px 1px 0 0; border-radius: 0 3px 0 0; background: #fff; transform: skewX(18deg); transform-origin: bottom; }
+.folder:nth-child(2) button { margin-left: 12px; }
+.folder:nth-child(3) button { margin-left: 24px; }
+.folder button:focus-visible { outline: 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.back { border-top: 1px solid var(--edge); }
+.back { min-height: 5px; }
+.folder button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sheets[hidden] { display: none; }
+.sheet { padding: 6px 12px 9px; animation: drop .22s ease-out; }
+@keyframes drop { from { transform: translateY(-10px); opacity: 0; } }
+.sheet ul { margin: 0; padding: 0; list-style: none; }
+.sheet li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 4px; padding: 1px 0; }
+.sheet li > span:first-child { color: var(--muted); }
+.sheet a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
+@media (max-width: 1120px) { .frame { grid-template-columns: 176px minmax(0, 1fr); } .props { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--ink); } }
+@media (max-width: 760px) {
+  .frame { grid-template-columns: minmax(0, 1fr); }
+  .frame .portrait { width: auto; } .frame .portrait .page { padding: 12px; } .frame .portrait img { width: 136px; }
+  .frame .bio { border-left: 0; border-top: 1px solid var(--ink); font-size: 13px; }
+  .frame .bio .page { padding: 14px 12px 16px; }
+  .sheet, .frame .reach { font-size: 12px; } .sheet li { grid-template-columns: 90px minmax(0, 1fr); }
+  .frame .reach { padding: 12px; }
+  .frame .reach span { margin-left: 0; }
+  .folder button { padding-top: 11px; padding-bottom: 11px; }
+  .folder button::after { right: -18px; width: 30px; }
+  .folder:nth-child(2) button { margin-left: 8px; }
+  .folder:nth-child(3) button { margin-left: 16px; max-width: calc(100% - 42px); }
+}
+</style>
 </head>
-<body>
-<main class="about files">
-<div class="files-head"><h1>About</h1><span>4 items</span></div>
-<div class="file portrait">
-<p class="bar"><span>van-do.jpg</span><span>JPG</span></p>
+<body data-section="about.html">
+<main class="about nest">
+<h1>About</h1>
+<div class="frame">
+<div class="portrait"><p class="bar"><span>van-do.jpg</span><span>JPG</span></p><div class="page"><img class="r45" src="images/portrait.jpg" alt="Portrait of Van Do"><p class="cap">Photo: Alfonse Chiu</p></div></div>
+<div class="bio"><p class="bar"><span>bio.txt</span><span>TXT</span></p>
 <div class="page">
-<!-- Ảnh chân dung: muốn đổi thì thay file images/portrait.jpg -->
-<img class="r45" src="images/portrait.jpg" alt="Portrait of Van Do">
-</div>
-<p class="status">Photo: Alfonse Chiu</p>
-</div>
-<div class="file bio">
-<p class="bar"><span>bio.txt</span><span>TXT</span></p>
-<div class="page">
-<p class="first">Van Do is a Vietnamese curator and writer based in Thailand. Her practice develops the propositions of site as method, performance as historiography, and institution-building as an exercise in collective imagination through exhibitions, spatial interventions, architectural and archival research, and discursive platforms. She is a curator at deCentral in Thailand and a member of the Curatorial Board of Á Space in Vietnam, where she was Artistic Director from 2022 to 2024.</p>
+<p class="first">Van Do is a Vietnamese curator and writer based in Thailand. Her practice develops the propositions of <a class="u" href="#site-as-method">site as method</a>, <a class="u" href="#performance-as-historiography">performance as historiography</a>, and <a class="u" href="#institution-building">institution-building as an exercise in collective imagination</a> through exhibitions, spatial interventions, architectural and archival research, and discursive platforms. She is a curator at deCentral in Thailand and a member of the Curatorial Board of Á Space in Vietnam, where she was Artistic Director from 2022 to 2024.</p>
 <p>Her recent projects include Hanoi Children’s Palace (Hanoi, 2024), reconfigured at Rockbund Art Museum, Shanghai, in 2026; Phụ Lục Project, dedicated to archiving, exhibiting and re-enacting performance practices; Curatorial Conference Vietnam I–II; and Monsoon School, a collective learning format across Chiang Mai and Chiang Rai. Her writing has appeared in publications by NUS Press, MoMA’s post: notes on art in a global context, Movement Research Performance Journal and Art &amp; Market, amongst others.</p>
 <p>She trained in experimental documentary and video art at Hanoi DOCLAB, and is an alumna of Independent Curators International’s Curatorial Intensive (2024) and Afterall’s Art Writing and Publishing in Southeast Asia (2021–2026). She has served on the juries of SeaShorts Film Festival 2024 in Kuala Lumpur and the <i>ec(h)otoning</i> commission of the Global Center of Spatial Methods for Urban Sustainability. Van Do currently lives and works in Chiang Mai.</p>
 </div>
-<p class="status" id="bio-status"></p>
 </div>
-<div class="contact">
-<div class="file">
-<p class="bar"><span>contact.vcf</span><span>VCF</span></p>
-<div class="page"><a href="mailto:vando95@gmail.com">vando95@gmail.com</a>
-<a href="https://www.instagram.com/vandoboke">Instagram</a></div>
-<p class="status"><a class="u" href="van-do.vcf" download>Download contact</a></p>
+<div class="props">
+<section class="folder" id="site-as-method">
+<h2><button type="button" aria-expanded="false" aria-controls="site-as-method-files">Site as method</button></h2>
+<div class="back">
+<div class="sheets" id="site-as-method-files" hidden>
+<div class="sheet">
+<ul>
+<li><span>2026</span><span><a href="monsoon-school.html">Monsoon School</a></span></li>
+<li><span>2026</span><span><a href="hcp-master-plan.html"><i>Hanoi Children’s Palace: Towards an alternative master plan</i></a></span></li>
+<li><span>2026</span><span><a href="https://www.decentralth.com/storage/engagements/2026/monsoon-school/monsoon-school-2-pamphlet.pdf" target="_blank" rel="noopener">Monsoon School #2: Field as Method&nbsp;↗</a></span></li>
+<li><span>2026</span><span><a href="https://www.decentralth.com/storage/engagements/2026/monsoon-school/monsoon-school-1-pamphlet.pdf" target="_blank" rel="noopener">Monsoon School #1: Site as Method&nbsp;↗</a></span></li>
+<li><span>2026</span><span><a href="https://post.moma.org/hanoi-childrens-palace-nostalgia-for-the-new-socialist-human/" target="_blank" rel="noopener">Hanoi Children’s Palace: Nostalgia for “the New Socialist Human”&nbsp;↗</a></span></li>
+<li><span>2024–2026</span><span><a href="hanoi-childrens-palace.html">Hanoi Children’s Palace</a></span></li>
+<li><span>2024</span><span><a href="hcp-2024.html"><i>Hanoi Children’s Palace: Nostalgia for the future</i></a></span></li>
+<li><span>2023</span><span><a href="overvoltage.html"><i>Overvoltage</i></a></span></li>
+<li><span>2021</span><span><a href="tohe.html"><i>Tò he learns how to swim in Bình Quới</i></a></span></li>
+</ul>
 </div>
-<div class="file">
-<p class="bar"><span>cv.pdf</span><span>PDF</span></p>
-<div class="page">
-CV upon request.
 </div>
 </div>
+</section>
+<section class="folder" id="performance-as-historiography">
+<h2><button type="button" aria-expanded="false" aria-controls="performance-as-historiography-files">Performance as historiography</button></h2>
+<div class="back">
+<div class="sheets" id="performance-as-historiography-files" hidden>
+<div class="sheet">
+<ul>
+<li><span>2026</span><span><a href="psyper-lab.html"><i>PSYPER LAB: The Society of the Spectacle</i></a></span></li>
+<li><span>2026</span><span><a href="https://movementresearch.org/publications/performance-journal/issue-62/" target="_blank" rel="noopener">An index to The Appendix&nbsp;↗</a></span></li>
+<li><span>2026</span><span><a href="https://nuspress.nus.edu.sg/products/signs-and-signals-from-vietnam" target="_blank" rel="noopener">Any historiographical project is a performative project: A proposal&nbsp;↗</a></span></li>
+<li><span>2025–ongoing</span><span><a href="phu-luc.html">Phụ Lục Project</a></span></li>
+<li><span>2025</span><span><a href="phu-luc-through-whose-eyes.html"><i>Phụ Lục through whose eyes?</i></a></span></li>
+<li><span>2025</span><span><a href="shutterscape.html"><i>SHUTTERSCAPE</i></a></span></li>
+<li><span>2025</span><span>Post-performance: Again, again, and again</span></li>
+<li><span>2022</span><span><a href="in-act-2022.html"><i>IN:ACT Performance Art Festival 2022</i></a></span></li>
+<li><span>2021</span><span>A specimen of performance: On Nhà Sàn Collective’s IN:ACT</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="folder" id="institution-building">
+<h2><button type="button" aria-expanded="false" aria-controls="institution-building-files">Institution building as collective imagination</button></h2>
+<div class="back">
+<div class="sheets" id="institution-building-files" hidden>
+<div class="sheet">
+<ul>
+<li><span>2026</span><span><a href="monsoon-school.html">Monsoon School</a></span></li>
+<li><span>2026</span><span><a href="hcp-zine.html">Hanoi Children’s Palace: A system hack</a></span></li>
+<li><span>2024, 2026</span><span><a href="curatorial-conference-vietnam.html">Curatorial Conference Vietnam</a></span></li>
+<li><span>2023</span><span><a href="https://th.boell.org/en/2023/10/02/indie-art-spaces-vietnam" target="_blank" rel="noopener">Nurturing Artistic Frontiers: The Role of Independent Art Spaces in Shaping Vietnam’s Creative Landscape&nbsp;↗</a></span></li>
+<li><span>2022–ongoing</span><span><a href="a-space.html">Á Space</a></span></li>
+<li><span>2022</span><span><a href="https://drive.google.com/file/d/1-ypsHJYhTsvCwM2hHYQw3tPwFrrLv_ma/view" target="_blank" rel="noopener">Space and Non-space: A reflection&nbsp;↗</a></span></li>
+<li><span>2021</span><span>Curators are not only making exhibitions?</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</div>
+<p class="reach"><b>Contact</b><button type="button" id="mail">Email</button><a href="https://www.instagram.com/vandoboke">Instagram</a><span>CV upon request</span></p>
 </div>
 </main>
 <script src="content/site.js?v=306-20261224"></script>
-<script src="js/main.js?v=306"></script>
+<script src="js/main.js?v=311"></script>
+<script>
+// Bấm vào folder để mở hoặc đóng. Bấm cụm từ trong bio thì mở folder tương ứng.
+{
+  const set = (b, on) => { if (on) document.querySelectorAll(".folder button[aria-expanded=true]").forEach(o => o !== b && set(o, false)); b.setAttribute("aria-expanded", on); document.getElementById(b.getAttribute("aria-controls")).hidden = !on; b.closest(".folder").classList.toggle("on", on); };
+  document.querySelectorAll(".folder").forEach(f => { const b = f.querySelector("button"), flip = () => set(b, b.getAttribute("aria-expanded") !== "true"); b.addEventListener("click", flip); });
+  const show = hash => { const p = hash.length > 1 && document.getElementById(hash.slice(1)); if (!p || !p.matches(".folder")) return; const b = p.querySelector("button"); set(b, true); p.scrollIntoView({ block: "nearest" }); b.focus({ preventScroll: true }); };
+  document.querySelectorAll('.bio a[href^="#"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); history.replaceState(null, "", a.hash); show(a.hash); }));
+  // Địa chỉ email chỉ được ghép lại lúc bấm, không nằm nguyên trong mã trang
+  document.getElementById("mail").addEventListener("click", () => { location.href = "mail" + "to:" + ["van", "do95"].join("") + String.fromCharCode(64) + ["gmail", "com"].join("."); });
+  show(location.hash);
+}
+</script>
 </body>
 </html>

@@ -44,7 +44,7 @@ main { width: 100%; padding: 28px var(--side) 48px; }
 /* Lists: exhibitions, writings */
 .row { display: grid; gap: 2px 16px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12px; line-height: 1.2; }
 #exhibition-list .row { grid-template-columns: 44px 40px minmax(0, 1.8fr) 84px minmax(0, 1.3fr) minmax(0, 1.2fr); column-gap: 21px; }
-#writing-list .row { grid-template-columns: 44px 40px minmax(0, 1.9fr) 110px minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 21px; }
+#writing-list .row { grid-template-columns: 44px 40px minmax(0, 1.9fr) 110px 62px minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 21px; }
 .row.head { padding-top: 0; padding-bottom: 8px; border-color: var(--ink); font-weight: 600; }
 .row .title { font-weight: 600; }
 .row .title a { text-decoration: underline; text-underline-offset: 3px; }
@@ -162,7 +162,7 @@ a.card.file:hover h2 { text-decoration: none; }
   .row { gap: 4px 12px; font-size: 11px; }
   .about .bio, .about .bio .first, .about .contact { font-size: 11px; }
   #exhibition-list .row { grid-template-columns: 38px 32px minmax(0, 1.8fr) 76px minmax(0, 1.3fr) minmax(0, 1.2fr); column-gap: 14px; }
-  #writing-list .row { grid-template-columns: 38px 32px minmax(0, 1.9fr) 100px minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 14px; }
+  #writing-list .row { grid-template-columns: 38px 32px minmax(0, 1.9fr) 96px 58px minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 14px; }
 }
 @media (max-width: 560px) {
   .shots:not(.tall) { flex-direction: column; }
@@ -176,6 +176,8 @@ a.card.file:hover h2 { text-decoration: none; }
   .row > :nth-child(1), .row > :nth-child(2) { grid-row: 1; }
   .row > :nth-child(2) { grid-column: 2; }
   .row > .format { grid-row: 1; grid-column: 2; justify-self: end; }
+  #writing-list .row:not(.head) { grid-template-columns: 60px minmax(0, 1fr) auto; column-gap: 0; }
+  .row > .lang { grid-row: 1; grid-column: 3; padding-left: 12px; }
   #exhibition-list, #writing-list { border-top: 1px solid var(--ink); }
 }
 
@@ -254,12 +256,9 @@ video { display: block; width: 100%; background: #000; }
 .pick > button:hover, .pick > button.on { text-decoration: underline; text-underline-offset: 3px; }
 .menu { position: absolute; z-index: 5; top: calc(100% + 8px); left: -10px; min-width: 190px; padding: 4px 0; border: 1px solid var(--ink); background: #fff; font-weight: 400; }
 .menu button { display: flex; justify-content: space-between; gap: 24px; width: 100%; padding: 5px 10px; text-align: left; }
-.menu button span + span { color: var(--muted); }
 .menu button[aria-pressed="true"] { font-weight: 600; }
 .menu button:disabled { color: #aaa; cursor: default; }
-.menu button:disabled span + span { color: inherit; }
 .menu button:not(:disabled):hover, .menu button:focus-visible { background: var(--ink); color: #fff; }
-.menu button:not(:disabled):hover span + span, .menu button:focus-visible span + span { color: #fff; }
 .menu[hidden], .row[hidden] { display: none; }
 @media (max-width: 760px) { .menu button { padding: 9px 10px; } }
 @media (max-width: 560px) {

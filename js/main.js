@@ -52,12 +52,13 @@
 
   const writings = document.getElementById("writing-list");
   if (writings) {
-    table(writings, ["No.", "Year", "Title", "Format", "Publication", "Publisher"], WRITINGS.map(w =>
+    table(writings, ["No.", "Year", "Title", "Format", "Language", "Publication", "Publisher"], WRITINGS.map(w =>
       el("div", { class: "row" },
         el("span", {}, w.no),
         el("span", {}, w.year),
         el("span", { class: "title" }, w.link ? el("a", { href: w.link }, w.title) : w.title, w.link && (/^https?:/.test(w.link) ? " ↗" : " →")),
         el("span", { class: "format" }, w.format),
+        el("span", { class: "lang" }, w.language || ""),
         el("span", {}, ...italics(w.publication || "N/A")),
         el("span", { class: "place" }, w.publisher))));
   }
@@ -133,15 +134,14 @@
         button.textContent = `${state[key] || labels[key]} ▾`;
         button.setAttribute("aria-label", `${labels[key]}: ${state[key] || "All"}`);
         button.classList.toggle("on", !!state[key]);
-        items.forEach(({ item, number, value }) => {
+        items.forEach(({ item, value }) => {
           const n = source.filter(x => match(x, { ...state, [key]: value })).length;
-          number.textContent = n;
           item.disabled = !n;
           item.setAttribute("aria-pressed", state[key] === value);
         });
       });
       const shown = rows.filter(row => !row.hidden).length;
-      count.textContent = shown === rows.length ? `${shown} items` : `${shown} of ${rows.length} items`;
+      if (count) count.textContent = shown === rows.length ? `${shown} items` : `${shown} of ${rows.length} items`;
       const hash = new URLSearchParams(Object.entries(state).filter(([, v]) => v)).toString();
       try { history.replaceState(null, "", hash ? "#" + hash : location.pathname + location.search); } catch (e) {}
     }
@@ -151,10 +151,9 @@
       const cell = cells.find(c => c.textContent === labels[key]);
       const button = el("button", { type: "button", "aria-expanded": "false" });
       const items = ["", ...values[key]].map(value => {
-        const number = el("span", {});
-        const item = el("button", { type: "button" }, el("span", {}, value || "All"), number);
+        const item = el("button", { type: "button" }, el("span", {}, value || "All"));
         item.addEventListener("click", () => { state[key] = value; update(); close(); button.focus(); });
-        return { item, number, value };
+        return { item, value };
       });
       const list = el("div", { class: "menu", role: "group", "aria-label": labels[key] }, ...items.map(i => i.item));
       list.hidden = true;
