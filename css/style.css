@@ -22,7 +22,7 @@ img { display: block; width: 100%; object-fit: cover; }
 
 /* Header, footer */
 .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; padding: 18px var(--side); border-bottom: 1px solid var(--line); }
-.site-name { font-size: 16px; font-weight: 500; line-height: 1; }
+.site-name { font-size: 16px; font-weight: 400; line-height: 1; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 13px; }
 .site-header [aria-current] { text-decoration: underline; text-underline-offset: 5px; }
 .site-footer { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 16px var(--side); border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); }
@@ -305,3 +305,20 @@ video { display: block; width: 100%; background: #000; }
 .record a { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 760px) { .record { grid-template-columns: minmax(0, 1fr); } }
+
+/* Phones held upright: home cover and menu */
+@media (max-width: 760px) and (orientation: portrait) {
+  .home { height: 100vh; height: 100svh; min-height: 0; }
+  .home .cover { inset: auto; top: calc(50vh + 24px); top: calc(50svh + 24px); left: -58vw; width: 193vw; max-width: none; height: auto; transform: translateY(-50%); -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 82%, transparent); }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .site-header { row-gap: 2px; }
+  .site-header nav { flex-wrap: nowrap; gap: 0 1.1em; font-size: min(13px, calc((100vw - 48px) / 28.6)); white-space: nowrap; }
+  .site-header nav a { padding: 10px 0; }
+}
+@media (max-width: 359px) and (orientation: portrait) {
+  .site-header { row-gap: 2px; }
+  .site-header nav { width: 100%; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 28px; font-size: 13px; }
+  .site-header nav a { padding: 6px 0; }
+}
+/* End of phone menu */
