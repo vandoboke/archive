@@ -46,7 +46,7 @@ main { width: 100%; padding: 28px var(--side) 48px; }
 #exhibition-list .row { grid-template-columns: 44px 40px minmax(0, 1.8fr) 84px minmax(0, 1.3fr) minmax(0, 1.2fr); column-gap: 21px; }
 #writing-list .row { grid-template-columns: 44px 40px minmax(0, 1.9fr) 110px 62px minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 21px; }
 .row.head { padding-top: 0; padding-bottom: 8px; border-color: var(--ink); font-weight: 600; }
-.row .title { font-weight: 600; }
+.row:not(.head) .title { font-weight: 400; }
 .row .title a { text-decoration: underline; text-underline-offset: 3px; }
 .row em { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); }
 .row .dot { margin: 0; font-style: normal; font-weight: 600; color: var(--ink); }
