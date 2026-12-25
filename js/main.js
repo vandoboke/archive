@@ -59,7 +59,7 @@
         el("span", { class: "title" }, w.link ? el("a", { href: w.link }, w.title) : w.title, w.link && (/^https?:/.test(w.link) ? " ↗" : " →")),
         el("span", { class: "format" }, w.format),
         el("span", { class: "lang" }, w.language || ""),
-        el("span", {}, ...italics(w.publication || "N/A")),
+        el("span", { class: w.publication ? "" : "none" }, ...italics(w.publication || "N/A")),
         el("span", { class: "place" }, w.publisher))));
   }
 
