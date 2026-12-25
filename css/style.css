@@ -325,3 +325,20 @@ video { display: block; width: 100%; background: #000; }
 
 /* Pre-order link in the info table of book pages. Change the color here */
 .record .order { color: #2f62a3; }
+
+/* Phụ Lục Project: posters in the left column, index photos and credits */
+.posters > div { display: flex; flex-direction: column; gap: 14px; }
+.posters img { display: block; min-width: 0; width: 100%; height: auto; }
+.index h2 small { margin-top: 2px; }
+.index-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+.index-grid .thumb { gap: 5px; font-weight: 400; }
+.panels section > .photos { margin-top: 14px; font-size: 10px; }
+.index-shots { display: flex; flex-direction: column; gap: 14px; }
+.index-shots .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; column-gap: 12px; }
+.index-shots .wide { grid-column: 1 / -1; }
+.index-shots img { display: block; width: 100%; height: auto; }
+.index-shots figcaption { grid-column: 1 / -1; margin-top: -7px; font-size: 11px; }
+@media (max-width: 700px) {
+  .posters > div { flex-direction: row; gap: 12px; }
+  .posters img { flex: 1 1 0; }
+}
