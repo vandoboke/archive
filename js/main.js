@@ -88,7 +88,7 @@
     const contents = [some(photos, "image"), some(pdfs, "PDF"), some(document.querySelectorAll("main video").length, "video"), some(programs, "public program")].filter(Boolean).join(", ");
     if (contents) rows.push(["Contents", [contents]]);
     const order = ["Ref. no.", "Title", "Dates", "Date", "Year", "Years", "Venue", "Role", "Contents", "Website"];
-    const rank = k => k === "Contents" ? 98 : k === "Website" ? 99 : order.includes(k) ? order.indexOf(k) : 50;
+    const rank = k => k === "Contents" ? 97 : k === "Order" ? 98 : k === "Website" ? 99 : order.includes(k) ? order.indexOf(k) : 50;
     const list = rows.filter(([k]) => !(k === "Year" && (has("Dates") || has("Date")))).sort((x, y) => rank(x[0]) - rank(y[0]));
     facts.replaceWith(el("dl", { class: "record" }, ...list.map(([k, v], i) =>
       el("div", i === list.length - 1 && list.length % 2 ? { class: "wide" } : {}, el("dt", {}, k), el("dd", {}, ...v)))));

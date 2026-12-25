@@ -323,6 +323,8 @@ video { display: block; width: 100%; background: #000; }
 }
 /* End of phone menu */
 
-/* Pre-order button on book pages */
-.order { display: inline-block; margin-top: 16px; padding: 12px 20px; border: 1px solid var(--ink); font-size: 13px; line-height: 1.2; }
-.order:hover, .order:focus-visible { background: var(--ink); color: #fff; }
+/* Pre-order: a filled cell in the info table of book pages. Change --accent to change its color */
+.record { --accent: #c4161c; }
+.record dd:has(.order) { padding: 0; }
+.record .order { display: block; height: 100%; padding: 8px 12px; background: var(--accent); color: #fff; text-decoration: none; }
+.record .order:hover, .record .order:focus-visible { background: var(--ink); }
