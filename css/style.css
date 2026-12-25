@@ -323,8 +323,5 @@ video { display: block; width: 100%; background: #000; }
 }
 /* End of phone menu */
 
-/* Pre-order: a filled cell in the info table of book pages. Change --accent to change its color */
-.record { --accent: #c4161c; }
-.record dd:has(.order) { padding: 0; }
-.record .order { display: block; height: 100%; padding: 8px 12px; background: var(--accent); color: #fff; text-decoration: none; }
-.record .order:hover, .record .order:focus-visible { background: var(--ink); }
+/* Pre-order link in the info table of book pages. Change the color here */
+.record .order { color: #2f62a3; }
