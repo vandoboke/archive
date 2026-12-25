@@ -262,8 +262,14 @@ video { display: block; width: 100%; background: #000; }
 .menu[hidden], .row[hidden] { display: none; }
 @media (max-width: 760px) { .menu button { padding: 9px 10px; } }
 @media (max-width: 560px) {
-  .row.head { display: flex; gap: 24px; padding: 10px 0; }
-  .row.head > :not(.pick) { display: none; }
+  /* Column labels on phones, two lines, in the same order as each entry below */
+  #exhibition-list .row.head, #writing-list .row.head { display: flex; flex-wrap: wrap; gap: 5px 0; padding: 10px 0; }
+  .row.head::before { content: ""; order: 1; flex: 0 0 100%; margin-top: -5px; }
+  .row.head > :nth-child(1) { flex: 0 0 60px; }
+  .row.head > :nth-child(2) { flex: 1 1 auto; }
+  .row.head > :nth-child(3), .row.head > :nth-child(n + 5) { order: 2; margin-right: 20px; }
+  #writing-list .row.head > :nth-child(5) { order: 0; margin: 0 0 0 12px; }
+  .row.head > :nth-child(4) .menu { left: auto; right: -10px; }
 }
 .card img.fit { object-fit: contain; } /* fit: true trong content/projects.js: hiện cả ảnh, không cắt */
 /* Bốn hộp bằng nhau, xếp 2 × 2 */
