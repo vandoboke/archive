@@ -328,6 +328,8 @@ video { display: block; width: 100%; background: #000; }
 
 /* Phụ Lục Project: posters in the left column, index photos and credits */
 .posters > div { display: flex; flex-direction: column; gap: 14px; }
+.posters figcaption { overflow-wrap: anywhere; }
+.posters .small { margin-top: 10px; }
 .posters img { display: block; min-width: 0; width: 100%; height: auto; }
 .index h2 small { margin-top: 2px; }
 .index-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
@@ -340,5 +342,10 @@ video { display: block; width: 100%; background: #000; }
 .index-shots figcaption { grid-column: 1 / -1; margin-top: -7px; font-size: 11px; }
 @media (max-width: 700px) {
   .posters > div { flex-direction: row; gap: 12px; }
-  .posters img { flex: 1 1 0; }
+  .posters figure { flex: 1 1 0; min-width: 0; }
 }
+.project-credits { display: flex; flex-direction: column; gap: 8px; font-size: 12px; line-height: 1.35; }
+.project-credits > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 16px; }
+.project-credits dt { color: var(--muted); }
+.project-credits dd { margin: 0; }
+@media (max-width: 700px) { .project-credits > div { grid-template-columns: minmax(0, 1fr); } }
