@@ -322,3 +322,7 @@ video { display: block; width: 100%; background: #000; }
   .site-header nav a { padding: 6px 0; }
 }
 /* End of phone menu */
+
+/* Pre-order button on book pages */
+.order { display: inline-block; margin-top: 16px; padding: 12px 20px; border: 1px solid var(--ink); font-size: 13px; line-height: 1.2; }
+.order:hover, .order:focus-visible { background: var(--ink); color: #fff; }
