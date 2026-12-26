@@ -298,6 +298,12 @@ video { display: block; width: 100%; background: #000; }
 .ex-files .page > .more > :not(summary) { margin-left: 12px; margin-right: 12px; }
 .ex-files .page > .more > summary + * { margin-top: 6px; }
 .ex-files .page > .more > :last-child:not(summary) { margin-bottom: 18px; }
+.ex-files .page > .more > .more { margin: 14px 12px 0; max-width: none; }
+.ex-files .page > .more > .more > summary { display: flex; justify-content: space-between; gap: 12px; width: auto; list-style: none; text-decoration: none; }
+.ex-files .page > .more > .more > summary::-webkit-details-marker { display: none; }
+.ex-files .page > .more > .more > summary::after { content: "+"; }
+.ex-files .page > .more > .more[open] > summary::after { content: "−"; }
+.ex-files .page > .more > .more > summary:hover { text-decoration: underline; }
 .more .thread { margin-top: 20px; font-weight: 600; }
 .more .thread + p { margin-top: 4px; }
 .more.press p + p { margin-top: 6px; }
