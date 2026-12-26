@@ -50,6 +50,32 @@
         el("span", { class: "place" }, x.venue))));
   }
 
+  const list = typeof PUBLICATIONS === "undefined" ? [] : PUBLICATIONS;
+  const to = page => /^https?:/.test(page) ? { href: page, target: "_blank", rel: "noopener" } : { href: page };
+  const publications = document.getElementById("publication-list");
+  if (publications) {
+    // Kệ sách: bìa đứng trên một đường kẻ, chú thích ở dưới
+    publications.append(...list.map(p =>
+      el("div", { class: "book", style: `--r: ${p.ratio}` },
+        el("a", { class: "stand", ...to(p.page), tabindex: "-1", "aria-hidden": "true" }, p.cover && el("img", { src: p.cover, alt: "" })),
+        el("div", { class: "caption" },
+          el("span", { class: "muted" }, `${p.no} · ${p.year}`),
+          el("a", { class: "name", ...to(p.page) }, p.title),
+          p.note && el("span", { class: "muted" }, p.note),
+          p.role && el("span", {}, p.role),
+          el("span", { class: "muted" }, [p.publisher, p.format, p.language].filter(Boolean).join(" · ")),
+          p.order && el("a", { class: "order", href: p.order, target: "_blank", rel: "noopener" }, "Pre-order\u00a0↗"),
+          p.buy && el("a", { class: "order", href: p.buy, target: "_blank", rel: "noopener" }, "Buy\u00a0↗"),
+          p.download && el("a", { class: "order", href: p.download, target: "_blank", rel: "noopener" }, "Download\u00a0↗")))));
+  }
+
+  // Tên ấn phẩm (phần in nghiêng) dẫn tới trang của ấn phẩm đó
+  function inPublication(w) {
+    const parts = italics(w.publication || "N/A");
+    const home = list.find(p => p.no === w.in);
+    return home ? parts.map(part => part.tagName === "I" ? el("a", { class: "u", ...to(home.page) }, part) : part) : parts;
+  }
+
   const writings = document.getElementById("writing-list");
   if (writings) {
     table(writings, ["No.", "Year", "Title", "Format", "Language", "Publication", "Publisher"], WRITINGS.map(w =>
@@ -59,7 +85,7 @@
         el("span", { class: "title" }, w.link ? el("a", { href: w.link }, w.title) : w.title, w.link && (/^https?:/.test(w.link) ? " ↗" : " →")),
         el("span", { class: "format" }, w.format),
         el("span", { class: "lang" }, w.language || ""),
-        el("span", { class: w.publication ? "" : "none" }, ...italics(w.publication || "N/A")),
+        el("span", { class: w.publication ? "" : "none" }, ...inPublication(w)),
         el("span", { class: "place" }, w.publisher))));
   }
 
@@ -178,5 +204,23 @@
     }
     document.addEventListener("click", e => { if (!e.target.closest(".pick")) close(); });
     update();
+  }
+
+  // See more nối liền vào bài: chữ "See more" nằm cuối dòng đang hiện, mở ra thì bài chạy tiếp và "See less" nằm ở cuối.
+  // Trong HTML vẫn là <details class="more flow">, nên khi JavaScript tắt vẫn đọc được.
+  for (const box of document.querySelectorAll("details.flow")) {
+    const before = box.previousElementSibling;
+    const rest = [...box.children].slice(1);
+    if (!before || !rest.length) continue;
+    const link = text => el("button", { type: "button", class: "flow-link" }, text);
+    const more = link("See more"), less = link("See less");
+    const show = open => { for (const p of rest) p.hidden = !open; more.hidden = open; };
+    before.append(" ", more);
+    rest[0].classList.add("rest");
+    rest[rest.length - 1].append(" ", less);
+    box.replaceWith(...rest);
+    show(false);
+    more.addEventListener("click", () => { show(true); less.focus({ preventScroll: true }); });
+    less.addEventListener("click", () => { show(false); more.focus({ preventScroll: true }); before.scrollIntoView({ block: "nearest" }); });
   }
 })();

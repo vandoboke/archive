@@ -1,0 +1,147 @@
+// PUBLICATIONS: các ấn phẩm, hiện ở nửa trên trang Writings, xếp như một kệ sách. Mới nhất nằm đầu tiên.
+// cover: ảnh bìa, rộng 640 px.
+// ratio: bề ngang chia bề cao của ảnh bìa. Các bìa cao bằng nhau; bìa nằm ngang được thu lại một chút cho khỏi quá rộng.
+// note: dòng chữ nhỏ dưới tên.  role: vai trò của Van Do.  page: trang của ấn phẩm hoặc của dự án.  order: link pre-order.  buy: link mua sách.  download: link PDF đã có trên trang của ấn phẩm.
+// Bài của Van Do nằm trong ấn phẩm nào thì ghi số P đó vào mục "in" trong content/writings.js, tên ấn phẩm sẽ thành link.
+const PUBLICATIONS = [
+  {
+    no: "P010",
+    ratio: 0.688,
+    cover: "images/publications/ccv-proceedings.jpg",
+    year: "2026",
+    title: "Conference Proceedings: The First Conference on Curating in Vietnam",
+    note: "",
+    format: "Book",
+    language: "EN / VI",
+    role: "Editor, with Châu Hoàng and Linh Lê",
+    publisher: "Á Space",
+    page: "ccv-proceedings.html",
+    order: "https://forms.gle/dvFrRFYxioNs8mGM9"
+  },
+  {
+    no: "P009",
+    ratio: 0.708,
+    cover: "images/publications/monsoon-school-2.jpg",
+    year: "2026",
+    title: "Monsoon School #2: Field as Method",
+    note: "",
+    format: "Pamphlet",
+    language: "EN / TH",
+    role: "",
+    publisher: "deCentral",
+    page: "monsoon-school-2.html",
+    download: "https://www.decentralth.com/storage/engagements/2026/monsoon-school/monsoon-school-2-pamphlet.pdf"
+  },
+  {
+    no: "P008",
+    ratio: 0.708,
+    cover: "images/publications/monsoon-school-1.jpg",
+    year: "2026",
+    title: "Monsoon School #1: Site as Method",
+    note: "",
+    format: "Pamphlet",
+    language: "EN / TH",
+    role: "",
+    publisher: "deCentral",
+    page: "monsoon-school-1.html",
+    download: "https://www.decentralth.com/storage/engagements/2026/monsoon-school/monsoon-school-1-pamphlet.pdf"
+  },
+  {
+    no: "P007",
+    ratio: 0.704,
+    cover: "images/publications/hcp-zine.jpg",
+    year: "2026",
+    title: "Hanoi Children’s Palace: Towards an alternative master plan",
+    note: "Edited by Minh Nguyen",
+    format: "Zine",
+    language: "EN",
+    role: "Contributor",
+    publisher: "Rockbund Art Museum",
+    page: "hcp-zine.html",
+    order: "https://forms.gle/8YQ2FtBiqdu2r1WHA"
+  },
+  {
+    no: "P006",
+    ratio: 0.684,
+    cover: "images/publications/mrpj-62.jpg",
+    year: "2026",
+    title: "Movement Research Performance Journal, Issue #62: We Exist in the Ambivalence of Those Motherfuckers",
+    note: "Contributing editors: maura nguyễn-donohue, Lumi Tan, Anh Vo",
+    format: "Journal",
+    language: "",
+    role: "",
+    publisher: "Movement Research",
+    page: "https://movementresearch.org/publications/performance-journal/issue-62/",
+    buy: "https://movementresearch.org/publications/performance-journal/issue-62/"
+  },
+  {
+    no: "P005",
+    ratio: 0.666,
+    cover: "images/publications/signs-and-signals.jpg",
+    year: "2026",
+    title: "Signs and Signals from Vietnam: Essays on Contemporary Art",
+    note: "Edited by Pamela N. Corey, Nora A. Taylor and Đỗ Tường Linh",
+    format: "Book",
+    language: "EN",
+    role: "",
+    publisher: "NUS Press",
+    page: "https://nuspress.nus.edu.sg/products/signs-and-signals-from-vietnam",
+    buy: "https://nuspress.nus.edu.sg/products/signs-and-signals-from-vietnam"
+  },
+  {
+    no: "P004",
+    ratio: 0.909,
+    cover: "images/publications/three-parables.jpg",
+    year: "2024",
+    title: "White Noise: Three parables + 1",
+    note: "Written by Alfonse Chiu, illustrated by Linh Meow",
+    format: "Picture book",
+    language: "EN / VI",
+    role: "Editor",
+    publisher: "Nguyễn Art Foundation",
+    page: "white-noise.html",
+    download: "https://drive.google.com/file/d/1gmwjjOEn2Dzy4k9eGI3ducld0q0cd720/view"
+  },
+  {
+    no: "P003",
+    ratio: 1.419,
+    cover: "images/publications/tuong-tuong-ngo-ngo.jpg",
+    year: "2023",
+    title: "Tương tương ngộ ngộ cá kho tộ, ngộ ngộ tương tương đậu kho tương",
+    note: "",
+    format: "Program booklet",
+    language: "VI",
+    role: "Editor",
+    publisher: "Á Space",
+    page: "tuong-tuong-ngo-ngo.html",
+    download: "https://drive.google.com/file/d/19VZjK9K5gw2NgrOoisjZkyMK8WcbQct_/view"
+  },
+  {
+    no: "P002",
+    ratio: 0.704,
+    cover: "images/publications/recursive-fables.jpg",
+    year: "2022",
+    title: "Hà Ninh Pham: Recursive Fables",
+    note: "",
+    format: "Exhibition booklet",
+    language: "EN",
+    role: "Curator",
+    publisher: "A+ WORKS of ART",
+    page: "recursive-fables.html",
+    download: "https://drive.google.com/file/d/1A7Ql7c56w5VtywVh4yiS3v0ZukEYLmbm/view"
+  },
+  {
+    no: "P001",
+    ratio: 0.718,
+    cover: "images/publications/virtual-private-realms.jpg",
+    year: "2021",
+    title: "Virtual Private Realms",
+    note: "",
+    format: "Exhibition brochure",
+    language: "EN",
+    role: "Editor",
+    publisher: "Manzi Art Space",
+    page: "virtual-private-realms.html",
+    download: "https://drive.google.com/file/d/1y1TPuyl7-ylSLDpxr0zc_Tp9mJTItNe1/view"
+  }
+];

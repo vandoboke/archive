@@ -4,6 +4,7 @@
 // language: ngôn ngữ của bài, ví dụ "EN", "VI", "EN / VI". Để "" nếu chưa rõ.
 // publication: ấn phẩm đăng bài (sách, tạp chí, brochure…).  publisher: nơi xuất bản. Để "" nếu là bài viết độc lập (trang sẽ hiện N/A).
 //   Chữ nằm giữa hai dấu * sẽ in nghiêng, ví dụ "*Tên ấn phẩm*, ed. Tên người".
+// in:    số P của ấn phẩm trong content/publications.js, nếu bài nằm trong một ấn phẩm ở đó. Bỏ trống nếu không có.
 // link:  đường dẫn tới bài viết. Để "" nếu không có.
 // Trong nội dung, dùng ngoặc kép cong “ ” thay cho ngoặc thẳng.
 const WRITINGS = [
@@ -14,6 +15,7 @@ const WRITINGS = [
     format: "Essay",
     language: "EN / VI",
     publication: "*Conference Proceedings: The First Conference on Curating in Vietnam*, eds. Van Do, Châu Hoàng, Linh Lê",
+    in: "P010",
     publisher: "Á Space",
     link: "ccv-proceedings.html"
   },
@@ -23,7 +25,8 @@ const WRITINGS = [
     title: "Monsoon School #2: Field as Method",
     format: "Program text",
     language: "EN / TH",
-    publication: "Pamphlet",
+    publication: "*Monsoon School #2*, pamphlet",
+    in: "P009",
     publisher: "deCentral",
     link: "https://www.decentralth.com/storage/engagements/2026/monsoon-school/monsoon-school-2-pamphlet.pdf"
   },
@@ -33,7 +36,8 @@ const WRITINGS = [
     title: "Monsoon School #1: Site as Method",
     format: "Program text",
     language: "EN / TH",
-    publication: "Pamphlet",
+    publication: "*Monsoon School #1*, pamphlet",
+    in: "P008",
     publisher: "deCentral",
     link: "https://www.decentralth.com/storage/engagements/2026/monsoon-school/monsoon-school-1-pamphlet.pdf"
   },
@@ -54,6 +58,7 @@ const WRITINGS = [
     format: "Essay",
     language: "EN",
     publication: "*Hanoi Children’s Palace: Towards an alternative master plan*, ed. Minh Nguyen",
+    in: "P007",
     publisher: "Rockbund Art Museum",
     link: "hcp-zine.html"
   },
@@ -73,7 +78,8 @@ const WRITINGS = [
     title: "An index to The Appendix",
     format: "Essay",
     language: "EN",
-    publication: "*Movement Research Performance Journal* Issue #62, *We Exist in the Ambivalence of Those Motherfuckers* (Autumn 2025/Winter 2026), eds. Anh Vo, maura nguyen-donohue, Lumi Tan",
+    publication: "*Movement Research Performance Journal* Issue #62, *We Exist in the Ambivalence of Those Motherfuckers* (Autumn 2025/Winter 2026), eds. Anh Vo, maura nguyễn-donohue, Lumi Tan",
+    in: "P006",
     publisher: "Movement Research",
     link: "https://movementresearch.org/publications/performance-journal/issue-62/"
   },
@@ -84,6 +90,7 @@ const WRITINGS = [
     format: "Essay",
     language: "EN",
     publication: "*Signs and Signals from Vietnam: Essays on Contemporary Art*, eds. Pamela N. Corey, Nora A. Taylor, Đỗ Tường Linh",
+    in: "P005",
     publisher: "NUS Press",
     link: "https://nuspress.nus.edu.sg/products/signs-and-signals-from-vietnam"
   },
@@ -150,10 +157,11 @@ const WRITINGS = [
   {
     no: "W022",
     year: "2023",
-    title: "White Noise: Three parables + 1 by Alfonse Chiu and Linh Meo",
-    format: "Picture book",
+    title: "Prologue",
+    format: "Essay",
     language: "EN / VI",
-    publication: "",
+    publication: "*White Noise: Three parables + 1*",
+    in: "P004",
     publisher: "Nguyễn Art Foundation",
     link: "https://drive.google.com/file/d/1gmwjjOEn2Dzy4k9eGI3ducld0q0cd720/view"
   },
@@ -173,7 +181,8 @@ const WRITINGS = [
     title: "Tương tương ngộ ngộ cá kho tộ, ngộ ngộ tương tương đậu kho tương",
     format: "Program text",
     language: "VI",
-    publication: "Program booklet",
+    publication: "*Tương tương ngộ ngộ…*, program booklet",
+    in: "P003",
     publisher: "Á Space",
     link: "https://drive.google.com/file/d/19VZjK9K5gw2NgrOoisjZkyMK8WcbQct_/view"
   },
@@ -213,7 +222,8 @@ const WRITINGS = [
     title: "Hà Ninh Pham: Recursive Fables",
     format: "Exhibition text",
     language: "EN",
-    publication: "",
+    publication: "*Recursive Fables*, exhibition booklet",
+    in: "P002",
     publisher: "A+ WORKS of ART",
     link: "https://drive.google.com/file/d/1A7Ql7c56w5VtywVh4yiS3v0ZukEYLmbm/view"
   },
@@ -223,7 +233,8 @@ const WRITINGS = [
     title: "Virtual Private Realms",
     format: "Exhibition text",
     language: "EN",
-    publication: "Exhibition brochure",
+    publication: "*Virtual Private Realms*, exhibition brochure",
+    in: "P001",
     publisher: "Manzi Art Space",
     link: "https://drive.google.com/file/d/1y1TPuyl7-ylSLDpxr0zc_Tp9mJTItNe1/view"
   },

@@ -375,3 +375,37 @@ video { display: block; width: 100%; background: #000; }
   .panels section > .archive-note, .panels section > .index-cols { grid-template-columns: minmax(0, 1fr); }
   .index-cols > div + div { border-left: 0; border-top: 1px solid var(--ink); }
 }
+
+/* Index tư liệu Lại Diệu Hà: mỗi hàng một tác phẩm, chữ bên trái, hai ảnh bên phải */
+.works { border-top: 1px solid var(--ink); }
+.works article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 10px 24px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 12px; line-height: 1.25; }
+.works h3 { margin: 0; font-size: 12px; font-weight: 400; line-height: 1.25; }
+.works h3 + p { margin-bottom: 7px; }
+.works p + p { margin-top: 2px; }
+.works .more { margin-top: 8px; }
+.works .more p { margin-top: 7px; }
+.works .shots { gap: 12px; align-self: start; position: sticky; top: 16px; }
+@media (max-width: 760px) { .works article { grid-template-columns: minmax(0, 1fr); font-size: 13px; } .works .shots { position: static; } .works h3 { font-size: 13px; } }
+/* Mục Index trên trang PSYPER LAB: một hàng sáu ảnh nhỏ, cùng cỡ với trang Phụ Lục */
+.panels section > .index-grid.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 900px) { .panels section > .index-grid.six { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* See more / See less nằm ngay trong dòng chữ (js/main.js) */
+.flow-link { display: inline; padding: 0; border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.flow-link:hover { color: var(--ink); }
+.flow-link[hidden] { display: none; }
+.works p ~ p.rest, .works .rest ~ p { margin-top: 8px; }
+.index-grid.six + .photos { display: block; margin-top: 14px; font-size: 10px; }
+
+/* Trang Writings: hai phần Publications và Writings */
+.stack > .stack + .stack { margin-top: -8px; }
+/* Kệ sách: máy tính một kệ, cửa sổ hẹp thì kệ cuộn ngang, điện thoại mỗi kệ 2 cuốn.
+   --h là chiều cao bìa, --max là bề ngang tối đa so với chiều cao */
+.shelf { --h: 124px; --max: 1.05; margin-top: -20px; display: flex; align-items: baseline; overflow: auto hidden; }
+.book { flex: 1 0 calc(max(min(var(--r), var(--max)) * var(--h), 100px) + 14px); width: 0; display: flex; flex-direction: column; }
+.book .stand { display: flex; align-items: baseline; }
+.book .stand img { width: calc(min(var(--r), var(--max)) * var(--h)); height: auto; }
+.book .caption { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; position: relative; border-top: 1px solid var(--ink); padding: 8px 14px 0 0; font-size: 11px; line-height: 1.25; }
+.book .name { text-decoration: underline; text-underline-offset: 3px; }
+.book .order { color: #2f62a3; white-space: nowrap; }
+@media (max-width: 560px) { .shelf { --h: 130px; flex-wrap: wrap; overflow: visible; row-gap: 26px; margin-top: -8px; } .book { flex-basis: 45%; } .book .caption { font-size: 12px; padding-right: 14px; } }
