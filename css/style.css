@@ -128,6 +128,9 @@ a.card.file:hover h2 { text-decoration: none; }
 /* Trang triển lãm: ba tệp artists, exhibition-text, acknowledgement */
 .ex-files { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); gap: 20px; }
 .ex-files.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ex-files.wide-left { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+.ex-files .page > .more:first-child { margin-top: -16px; border-top: 0; }
+.more .who { display: block; color: var(--muted); }
 .ex-files .page { gap: 16px; padding: 16px 12px 20px; font-size: 12px; line-height: 1.3; color: var(--text); }
 .panels section { gap: 0; border: 1px solid var(--ink); }
 .panels section > :not(h2) { margin: 0 12px; }
@@ -149,7 +152,7 @@ a.card.file:hover h2 { text-decoration: none; }
   .site-header nav { gap: 2px 14px; font-size: 13px; }
   .project, .about { grid-template-columns: minmax(0, 1fr); }
   .files .contact { grid-column: auto; }
-  .ex-files, .ex-files.two { grid-template-columns: minmax(0, 1fr); }
+  .ex-files, .ex-files.two, .ex-files.wide-left { grid-template-columns: minmax(0, 1fr); }
   .about .portrait { width: 192px; }
   .files .portrait { width: 218px; }
   .files .bio .page { padding: 16px 14px 20px; }
