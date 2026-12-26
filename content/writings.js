@@ -75,7 +75,7 @@ const WRITINGS = [
   {
     no: "W030",
     year: "2026",
-    title: "An index to The Appendix",
+    title: "at arm’s length: an index to the appendix",
     format: "Essay",
     language: "EN",
     publication: "*Movement Research Performance Journal* Issue #62, *We Exist in the Ambivalence of Those Motherfuckers* (Autumn 2025/Winter 2026), eds. Anh Vo, maura nguyễn-donohue, Lumi Tan",
@@ -146,17 +146,7 @@ const WRITINGS = [
   },
   {
     no: "W023",
-    year: "2023",
-    title: "Nurturing Artistic Frontiers: The Role of Independent Art Spaces in Shaping Vietnam’s Creative Landscape",
-    format: "Essay",
-    language: "EN",
-    publication: "*Vietnam in Motion* Web Dossier",
-    publisher: "Heinrich Böll Stiftung Southeast Asia",
-    link: "https://th.boell.org/en/2023/10/02/indie-art-spaces-vietnam"
-  },
-  {
-    no: "W022",
-    year: "2023",
+    year: "2024",
     title: "Prologue",
     format: "Essay",
     language: "EN / VI",
@@ -164,6 +154,16 @@ const WRITINGS = [
     in: "P004",
     publisher: "Nguyễn Art Foundation",
     link: "https://drive.google.com/file/d/1gmwjjOEn2Dzy4k9eGI3ducld0q0cd720/view"
+  },
+  {
+    no: "W022",
+    year: "2023",
+    title: "Nurturing Artistic Frontiers: The Role of Independent Art Spaces in Shaping Vietnam’s Creative Landscape",
+    format: "Essay",
+    language: "EN",
+    publication: "*Vietnam in Motion* Web Dossier",
+    publisher: "Heinrich Böll Stiftung Southeast Asia",
+    link: "https://th.boell.org/en/2023/10/02/indie-art-spaces-vietnam"
   },
   {
     no: "W021",
