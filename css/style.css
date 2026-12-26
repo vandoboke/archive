@@ -242,6 +242,7 @@ video { display: block; width: 100%; background: #000; }
 .file-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .file-col .file:first-child { flex: none; }
 .file-col .file:last-child { flex: 1; }
+.wide-left .file-col .file:last-child { flex: none; }
 
 /* Phụ Lục Project */
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
