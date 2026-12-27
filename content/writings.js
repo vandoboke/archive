@@ -98,7 +98,7 @@ const WRITINGS = [
     title: "Hanoi Children’s Palace: A love letter to Hanoi",
     format: "Essay",
     language: "EN",
-    publication: "*CHECK-IN 2025*",
+    publication: "CHECK-IN 2025",
     publisher: "Art & Market",
     link: "https://www.artandmarket.net/my-own-words/2026/08/25/hanoi-childrens-palace-a-love-letter-to-hanoi"
   },
@@ -169,7 +169,7 @@ const WRITINGS = [
     title: "Space and Non-space: A reflection",
     format: "Essay",
     language: "EN",
-    publication: "*Check-In 2022*",
+    publication: "CHECK-IN 2022",
     publisher: "Art & Market",
     link: "https://drive.google.com/file/d/1-ypsHJYhTsvCwM2hHYQw3tPwFrrLv_ma/view"
   },
