@@ -121,7 +121,7 @@ const WRITINGS = [
     language: "VI",
     publication: "*Architecture Magazine*",
     publisher: "Vietnam Association of Architects",
-    link: ""
+    link: "https://www.tapchikientruc.com.vn/tac-gia-tac-pham/cung-thieu-nhi-ha-noi-hoai-niem-cho-tuong-lai.html"
   },
   {
     no: "W021",

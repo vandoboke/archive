@@ -207,6 +207,30 @@
     update();
   }
 
+  // Dải ảnh vuốt ngang: hai mũi tên tới ảnh trước, ảnh sau
+  for (const reel of document.querySelectorAll(".reel")) {
+    const track = reel.querySelector(".reel-track");
+    const starts = () => [...track.children].map(a => a.offsetLeft - track.firstElementChild.offsetLeft);
+    const end = () => track.scrollWidth - track.clientWidth;
+    const button = (label, text, step) => {
+      const b = el("button", { type: "button", "aria-label": label }, text);
+      b.addEventListener("click", () => {
+        const at = track.scrollLeft;
+        const left = step > 0 ? starts().find(x => x > at + 4) ?? end() : starts().reverse().find(x => x < at - 4) ?? 0;
+        track.scrollTo({ left, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      });
+      return b;
+    };
+    const prev = button("Previous image", "←", -1);
+    const next = button("Next image", "→", 1);
+    const mark = () => { prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft > end() - 4; };
+    track.addEventListener("scroll", mark, { passive: true });
+    addEventListener("resize", mark);
+    addEventListener("load", mark);
+    reel.append(el("div", { class: "reel-nav" }, prev, next));
+    mark();
+  }
+
   // See more nối liền vào bài: chữ "See more" nằm cuối dòng đang hiện, mở ra thì bài chạy tiếp và "See less" nằm ở cuối.
   // Trong HTML vẫn là <details class="more flow">, nên khi JavaScript tắt vẫn đọc được.
   for (const box of document.querySelectorAll("details.flow")) {
