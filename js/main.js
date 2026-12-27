@@ -73,7 +73,7 @@
   // Tên ấn phẩm (phần in nghiêng) dẫn tới trang của ấn phẩm đó
   function inPublication(w) {
     const parts = italics(w.publication || "N/A");
-    const home = list.find(p => p.no === w.in);
+    const home = list.find(p => p.no === w.in) || (w.page && w);
     return home ? parts.map(part => part.tagName === "I" ? el("a", { class: "u", ...to(home.page) }, part) : part) : parts;
   }
 

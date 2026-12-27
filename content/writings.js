@@ -5,11 +5,12 @@
 // publication: ấn phẩm đăng bài (sách, tạp chí, brochure…).  publisher: nơi xuất bản. Để "" nếu là bài viết độc lập (trang sẽ hiện N/A).
 //   Chữ nằm giữa hai dấu * sẽ in nghiêng, ví dụ "*Tên ấn phẩm*, ed. Tên người".
 // in:    số P của ấn phẩm trong content/publications.js, nếu bài nằm trong một ấn phẩm ở đó. Bỏ trống nếu không có.
+// page:  trang hoặc file mà tên ấn phẩm dẫn tới, khi ấn phẩm không có trong content/publications.js. Bỏ trống nếu không có.
 // link:  đường dẫn tới bài viết. Để "" nếu không có.
 // Trong nội dung, dùng ngoặc kép cong “ ” thay cho ngoặc thẳng.
 const WRITINGS = [
   {
-    no: "W033",
+    no: "W032",
     year: "2026",
     title: "White Noise: A proposal on looking",
     format: "Essay",
@@ -20,7 +21,7 @@ const WRITINGS = [
     link: "ccv-proceedings.html"
   },
   {
-    no: "W032",
+    no: "W031",
     year: "2026",
     title: "She lit my mouth without a word by Natalie Sasi Organ",
     format: "Exhibition text",
@@ -30,7 +31,7 @@ const WRITINGS = [
     link: "https://aracontemporary.id/detail-exhibition.php?id=41"
   },
   {
-    no: "W031",
+    no: "W030",
     year: "2026",
     title: "Hanoi Children’s Palace: A system hack",
     format: "Essay",
@@ -41,7 +42,7 @@ const WRITINGS = [
     link: "hcp-zine.html"
   },
   {
-    no: "W030",
+    no: "W029",
     year: "2026",
     title: "Hanoi Children’s Palace: Nostalgia for “the New Socialist Human”",
     format: "Essay",
@@ -51,7 +52,7 @@ const WRITINGS = [
     link: "https://post.moma.org/hanoi-childrens-palace-nostalgia-for-the-new-socialist-human/"
   },
   {
-    no: "W029",
+    no: "W028",
     year: "2026",
     title: "at arm’s length: an index to the appendix",
     format: "Essay",
@@ -62,7 +63,7 @@ const WRITINGS = [
     link: "https://movementresearch.org/publications/performance-journal/issue-62/"
   },
   {
-    no: "W028",
+    no: "W027",
     year: "2026",
     title: "Any historiographical project is a performative project: A proposal",
     format: "Essay",
@@ -73,7 +74,7 @@ const WRITINGS = [
     link: "https://nuspress.nus.edu.sg/products/signs-and-signals-from-vietnam"
   },
   {
-    no: "W027",
+    no: "W026",
     year: "2025",
     title: "Phụ Lục through whose eyes?",
     format: "Exhibition text",
@@ -83,7 +84,7 @@ const WRITINGS = [
     link: "https://freight.cargo.site/m/O2678681063036556460513192614264/PhuLuc_Catalogue_ENG.pdf"
   },
   {
-    no: "W026",
+    no: "W025",
     year: "2025",
     title: "Remembering Hoàng Ngọc Tú",
     format: "Essay",
@@ -93,7 +94,7 @@ const WRITINGS = [
     link: "https://drive.google.com/file/d/1eji2gZF_2OBX-KThOCnytB-lYCArbgnb/view"
   },
   {
-    no: "W025",
+    no: "W024",
     year: "2025",
     title: "Hanoi Children’s Palace: A love letter to Hanoi",
     format: "Essay",
@@ -103,7 +104,7 @@ const WRITINGS = [
     link: "https://www.artandmarket.net/my-own-words/2026/08/25/hanoi-childrens-palace-a-love-letter-to-hanoi"
   },
   {
-    no: "W024",
+    no: "W023",
     year: "2025",
     title: "Post-performance: Again, again, and again",
     format: "Essay",
@@ -113,7 +114,7 @@ const WRITINGS = [
     link: ""
   },
   {
-    no: "W023",
+    no: "W022",
     year: "2024",
     title: "Hanoi Children’s Palace: Nostalgia for the future",
     format: "Essay",
@@ -123,7 +124,7 @@ const WRITINGS = [
     link: ""
   },
   {
-    no: "W022",
+    no: "W021",
     year: "2023",
     title: "Nurturing Artistic Frontiers: The Role of Independent Art Spaces in Shaping Vietnam’s Creative Landscape",
     format: "Essay",
@@ -133,7 +134,7 @@ const WRITINGS = [
     link: "https://th.boell.org/en/2023/10/02/indie-art-spaces-vietnam"
   },
   {
-    no: "W021",
+    no: "W020",
     year: "2023",
     title: "White Noise",
     format: "Exhibition text",
@@ -143,7 +144,7 @@ const WRITINGS = [
     link: "https://drive.google.com/file/d/1T_r-onvowTTxriKfYW2x4xycQ8JDtnjD/view"
   },
   {
-    no: "W020",
+    no: "W019",
     year: "2023",
     title: "Tương tương ngộ ngộ cá kho tộ, ngộ ngộ tương tương đậu kho tương",
     format: "Program text",
@@ -154,17 +155,18 @@ const WRITINGS = [
     link: "https://drive.google.com/file/d/19VZjK9K5gw2NgrOoisjZkyMK8WcbQct_/view"
   },
   {
-    no: "W019",
+    no: "W018",
     year: "2022",
-    title: "Lê Giang: Future Perfect",
-    format: "Exhibition text",
+    title: "A ‘Cosmos’ trip: Report from the field",
+    format: "Essay",
     language: "EN / VI",
-    publication: "Exhibition catalogue",
+    publication: "*Lê Giang: Future Perfect*, exhibition catalogue",
+    page: "https://drive.google.com/file/d/1OtRGQPRK2s-J3ryJAPn0AxvSSDjDGYiG/view",
     publisher: "The Factory Contemporary Arts Centre",
-    link: "https://drive.google.com/file/d/1OtRGQPRK2s-J3ryJAPn0AxvSSDjDGYiG/view"
+    link: "https://drive.google.com/file/d/1j9Srybr3i4_JpnbaKYzd4Vw6G3bqVnwo/view"
   },
   {
-    no: "W018",
+    no: "W017",
     year: "2022",
     title: "Space and Non-space: A reflection",
     format: "Essay",
@@ -174,7 +176,7 @@ const WRITINGS = [
     link: "https://drive.google.com/file/d/1-ypsHJYhTsvCwM2hHYQw3tPwFrrLv_ma/view"
   },
   {
-    no: "W017",
+    no: "W016",
     year: "2022",
     title: "On Stephane Gauger’s Owl and the Sparrow",
     format: "Essay",
@@ -184,7 +186,7 @@ const WRITINGS = [
     link: ""
   },
   {
-    no: "W016",
+    no: "W015",
     year: "2022",
     title: "Hà Ninh Pham: Recursive Fables",
     format: "Exhibition text",
@@ -195,7 +197,7 @@ const WRITINGS = [
     link: "https://drive.google.com/file/d/1A7Ql7c56w5VtywVh4yiS3v0ZukEYLmbm/view"
   },
   {
-    no: "W015",
+    no: "W014",
     year: "2021",
     title: "Virtual Private Realms",
     format: "Exhibition text",
@@ -206,7 +208,7 @@ const WRITINGS = [
     link: "https://drive.google.com/file/d/1y1TPuyl7-ylSLDpxr0zc_Tp9mJTItNe1/view"
   },
   {
-    no: "W014",
+    no: "W013",
     year: "2021",
     title: "An ode against forgetting: On Suzuki Yoi’s Songs Still Sung",
     format: "Review",
@@ -216,7 +218,7 @@ const WRITINGS = [
     link: ""
   },
   {
-    no: "W013",
+    no: "W012",
     year: "2021",
     title: "Hiccups from the Last Resort: On Carolina Moscoso Briceño’s Night Shot",
     format: "Review",
@@ -226,7 +228,7 @@ const WRITINGS = [
     link: ""
   },
   {
-    no: "W012",
+    no: "W011",
     year: "2021",
     title: "A specimen of performance: On Nhà Sàn Collective’s IN:ACT",
     format: "Essay",
@@ -236,7 +238,7 @@ const WRITINGS = [
     link: ""
   },
   {
-    no: "W011",
+    no: "W010",
     year: "2021",
     title: "A letter from Curatorial Xà quần to Chaosdowntown",
     format: "Letter",
@@ -246,7 +248,7 @@ const WRITINGS = [
     link: ""
   },
   {
-    no: "W010",
+    no: "W009",
     year: "2021",
     title: "Curators are not only making exhibitions?",
     format: "Essay",
@@ -256,24 +258,15 @@ const WRITINGS = [
     link: ""
   },
   {
-    no: "W009",
+    no: "W008",
     year: "2021",
     title: "Curatorial meandering: Letter exchange between Bill Nguyễn and Vân Đỗ",
     format: "Letter",
     language: "EN",
     publication: "*Within / Between / Beneath / Upon*",
+    page: "within-between-beneath-upon.html",
     publisher: "The Factory Contemporary Arts Centre",
     link: "https://drive.google.com/file/d/14fUC6AQkuS6PyHeiIRfwUK2CtGP1UtpK/view"
-  },
-  {
-    no: "W008",
-    year: "2020",
-    title: "A ‘Cosmos’ trip: Report from the field",
-    format: "Essay",
-    language: "EN / VI",
-    publication: "*Re-aligning the Cosmos*",
-    publisher: "The Factory Contemporary Arts Centre",
-    link: "https://drive.google.com/file/d/1j9Srybr3i4_JpnbaKYzd4Vw6G3bqVnwo/view"
   },
   {
     no: "W007",
