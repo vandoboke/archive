@@ -9,7 +9,7 @@
 // Trong nội dung, dùng ngoặc kép cong “ ” thay cho ngoặc thẳng.
 const WRITINGS = [
   {
-    no: "W036",
+    no: "W033",
     year: "2026",
     title: "White Noise: A proposal on looking",
     format: "Essay",
@@ -20,29 +20,7 @@ const WRITINGS = [
     link: "ccv-proceedings.html"
   },
   {
-    no: "W035",
-    year: "2026",
-    title: "Monsoon School #2: Field as Method",
-    format: "Program text",
-    language: "EN / TH",
-    publication: "*Monsoon School #2*, pamphlet",
-    in: "P009",
-    publisher: "deCentral",
-    link: "https://www.decentralth.com/storage/engagements/2026/monsoon-school/monsoon-school-2-pamphlet.pdf"
-  },
-  {
-    no: "W034",
-    year: "2026",
-    title: "Monsoon School #1: Site as Method",
-    format: "Program text",
-    language: "EN / TH",
-    publication: "*Monsoon School #1*, pamphlet",
-    in: "P008",
-    publisher: "deCentral",
-    link: "https://www.decentralth.com/storage/engagements/2026/monsoon-school/monsoon-school-1-pamphlet.pdf"
-  },
-  {
-    no: "W033",
+    no: "W032",
     year: "2026",
     title: "She lit my mouth without a word by Natalie Sasi Organ",
     format: "Exhibition text",
@@ -52,7 +30,7 @@ const WRITINGS = [
     link: "https://aracontemporary.id/detail-exhibition.php?id=41"
   },
   {
-    no: "W032",
+    no: "W031",
     year: "2026",
     title: "Hanoi Children’s Palace: A system hack",
     format: "Essay",
@@ -63,7 +41,7 @@ const WRITINGS = [
     link: "hcp-zine.html"
   },
   {
-    no: "W031",
+    no: "W030",
     year: "2026",
     title: "Hanoi Children’s Palace: Nostalgia for “the New Socialist Human”",
     format: "Essay",
@@ -73,7 +51,7 @@ const WRITINGS = [
     link: "https://post.moma.org/hanoi-childrens-palace-nostalgia-for-the-new-socialist-human/"
   },
   {
-    no: "W030",
+    no: "W029",
     year: "2026",
     title: "at arm’s length: an index to the appendix",
     format: "Essay",
@@ -84,7 +62,7 @@ const WRITINGS = [
     link: "https://movementresearch.org/publications/performance-journal/issue-62/"
   },
   {
-    no: "W029",
+    no: "W028",
     year: "2026",
     title: "Any historiographical project is a performative project: A proposal",
     format: "Essay",
@@ -95,7 +73,7 @@ const WRITINGS = [
     link: "https://nuspress.nus.edu.sg/products/signs-and-signals-from-vietnam"
   },
   {
-    no: "W028",
+    no: "W027",
     year: "2025",
     title: "Phụ Lục through whose eyes?",
     format: "Exhibition text",
@@ -105,7 +83,7 @@ const WRITINGS = [
     link: "https://freight.cargo.site/m/O2678681063036556460513192614264/PhuLuc_Catalogue_ENG.pdf"
   },
   {
-    no: "W027",
+    no: "W026",
     year: "2025",
     title: "Remembering Hoàng Ngọc Tú",
     format: "Essay",
@@ -115,7 +93,7 @@ const WRITINGS = [
     link: "https://drive.google.com/file/d/1eji2gZF_2OBX-KThOCnytB-lYCArbgnb/view"
   },
   {
-    no: "W026",
+    no: "W025",
     year: "2025",
     title: "Hanoi Children’s Palace: A love letter to Hanoi",
     format: "Essay",
@@ -125,7 +103,7 @@ const WRITINGS = [
     link: "https://www.artandmarket.net/my-own-words/2026/08/25/hanoi-childrens-palace-a-love-letter-to-hanoi"
   },
   {
-    no: "W025",
+    no: "W024",
     year: "2025",
     title: "Post-performance: Again, again, and again",
     format: "Essay",
@@ -135,7 +113,7 @@ const WRITINGS = [
     link: ""
   },
   {
-    no: "W024",
+    no: "W023",
     year: "2024",
     title: "Hanoi Children’s Palace: Nostalgia for the future",
     format: "Essay",
@@ -143,17 +121,6 @@ const WRITINGS = [
     publication: "*Architecture Magazine*",
     publisher: "Vietnam Association of Architects",
     link: ""
-  },
-  {
-    no: "W023",
-    year: "2024",
-    title: "Prologue",
-    format: "Essay",
-    language: "EN / VI",
-    publication: "*White Noise: Three parables + 1*",
-    in: "P004",
-    publisher: "Nguyễn Art Foundation",
-    link: "https://drive.google.com/file/d/1gmwjjOEn2Dzy4k9eGI3ducld0q0cd720/view"
   },
   {
     no: "W022",

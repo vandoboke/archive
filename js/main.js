@@ -63,7 +63,8 @@
           el("a", { class: "name", ...to(p.page) }, p.title),
           p.note && el("span", { class: "muted" }, p.note),
           p.role && el("span", {}, p.role),
-          el("span", { class: "muted" }, [p.publisher, p.format, p.language].filter(Boolean).join(" · ")),
+          el("span", { class: "muted" }, [p.publisher, p.format].filter(Boolean).join(" · ")),
+          p.language && el("span", { class: "muted" }, p.language),
           p.order && el("a", { class: "order", href: p.order, target: "_blank", rel: "noopener" }, "Pre-order\u00a0↗"),
           p.buy && el("a", { class: "order", href: p.buy, target: "_blank", rel: "noopener" }, "Buy\u00a0↗"),
           p.download && el("a", { class: "order", href: p.download, target: "_blank", rel: "noopener" }, "Download\u00a0↗")))));
