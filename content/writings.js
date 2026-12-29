@@ -15,7 +15,7 @@ const WRITINGS = [
     title: "White Noise: A proposal on looking",
     format: "Essay",
     language: "EN / VI",
-    publication: "*Conference Proceedings: The First Conference on Curating in Vietnam*, eds. Van Do, Châu Hoàng, Linh Lê",
+    publication: "*Conference Proceedings: The First Conference on Curating in Vietnam*, eds. Vân Đỗ, Châu Hoàng, Linh Lê",
     in: "P010",
     publisher: "Á Space",
     link: "ccv-proceedings.html"
