@@ -412,7 +412,7 @@ video { display: block; width: 100%; background: #000; }
 .book .caption { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; position: relative; border-top: 1px solid var(--ink); padding: 8px 14px 0 0; font-size: 11px; line-height: 1.25; }
 .book .name { text-decoration: underline; text-underline-offset: 3px; }
 .book .order { color: #2f62a3; white-space: nowrap; }
-@media (max-width: 560px) { .shelf { --h: 130px; flex-wrap: wrap; overflow: visible; row-gap: 26px; margin-top: -8px; } .book { flex-basis: 45%; } .book .caption { font-size: 12px; padding-right: 14px; } }
+@media (max-width: 560px) { .shelf { --h: 130px; flex-wrap: wrap; overflow: visible; row-gap: 26px; margin-top: -8px; margin-bottom: 20px; } .book { flex-basis: 45%; } .book .caption { font-size: 12px; padding-right: 14px; } }
 
 /* Dải ảnh vuốt ngang (tầng chờ, trang HCP 2024). Các ảnh cao bằng nhau, giữ nguyên khung hình. */
 .reel { position: relative; }
