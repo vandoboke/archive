@@ -129,6 +129,7 @@ a.card.file:hover h2 { text-decoration: none; }
 /* Trang triển lãm: ba tệp artists, exhibition-text, acknowledgement */
 .ex-files { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); gap: 20px; }
 .ex-files.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 901px) { .ex-files .page.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; align-items: start; } }
 .ex-files.wide-left { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
 .ex-files .page > .more:first-child { margin-top: -16px; border-top: 0; }
 .more .who { display: block; color: var(--muted); }
@@ -205,7 +206,7 @@ a.card.file:hover h2 { text-decoration: none; }
 /* Mục ảnh có tiêu đề trên trang triển lãm (Installation views / Opening / Performance) */
 .shots-sec { display: flex; flex-direction: column; gap: 14px; }
 .shots-sec + .shots-sec { margin-top: 28px; }
-.shots-sec h2 { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; border-bottom: 1px solid var(--ink); font-size: 13px; font-weight: 600; }
+.shots-sec h2 { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; border-bottom: 1px solid var(--ink); font-size: 13px; font-weight: 400; }
 .shots-sec h2 span + span { font-size: 11px; font-weight: 400; color: var(--muted); }
 .sec-note { max-width: 720px; font-size: 12px; line-height: 1.35; }
 
@@ -279,6 +280,8 @@ video { display: block; width: 100%; background: #000; }
 .card img.fit { object-fit: contain; } /* fit: true trong content/projects.js: hiện cả ảnh, không cắt */
 /* Bốn hộp bằng nhau, xếp 2 × 2 */
 .panels.four { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+.panels.four.wide-last { grid-auto-rows: auto; }
+.panels.four.wide-last > :last-child { grid-column: 1 / -1; }
 @media (max-width: 560px) { .panels.four { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; } }
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .panels section > .thumb + .item { margin-top: 8px; border-top: 1px solid var(--line); }

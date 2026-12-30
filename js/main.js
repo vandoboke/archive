@@ -113,7 +113,7 @@
     const programs = [...document.querySelectorAll(".stack .panels h2")].filter(h => /^Public programs/.test(h.textContent)).reduce((n, h) => n + (parseInt(h.lastElementChild.textContent) || 0), 0);
     const some = (n, word) => n && `${n} ${word}${n === 1 ? "" : "s"}`;
     const contents = [some(photos, "image"), some(pdfs, "PDF"), some(document.querySelectorAll("main video").length, "video"), some(programs, "public program")].filter(Boolean).join(", ");
-    if (contents) rows.push(["Contents", [contents]]);
+    if (contents && contents !== "1 image") rows.push(["Contents", [contents]]);
     const order = ["Ref. no.", "Title", "Dates", "Date", "Year", "Years", "Venue", "Role", "Contents", "Website"];
     const rank = k => k === "Contents" ? 97 : k === "Order" ? 98 : k === "Website" ? 99 : order.includes(k) ? order.indexOf(k) : 50;
     const list = rows.filter(([k]) => !(k === "Year" && (has("Dates") || has("Date")))).sort((x, y) => rank(x[0]) - rank(y[0]));
