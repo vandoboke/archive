@@ -18,7 +18,7 @@
 
   if (!document.body.classList.contains("home")) {
     document.body.append(el("footer", { class: "site-footer" },
-      el("span", { class: "mono" }, `Last updated: ${SITE.updated} — subject to continuous revision`),
+      el("span", { class: "mono" }, SITE.footer),
       el("span", {}, el("a", { href: "about.html" }, "Contact"), el("a", { href: SITE.instagram }, "Instagram"))));
   }
 

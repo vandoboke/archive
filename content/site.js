@@ -1,7 +1,7 @@
 // THÔNG TIN CHUNG: menu và chân trang của mọi trang
 const SITE = {
   name: "VAN DO",
-  updated: "29/12/2026", // publish.js tự đổi thành ngày đăng ở bản công khai
+  footer: "© 2026 Vân Đỗ",
   instagram: "https://www.instagram.com/vandoboke",
   menu: [
     { label: "Curatorial projects", page: "projects.html" },
