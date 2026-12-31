@@ -422,6 +422,6 @@ video { display: block; width: 100%; background: #000; }
 .reel-track img { display: block; width: auto; height: min(480px, 60vw); max-width: none; }
 .reel-track span { display: block; margin-top: 6px; }
 .reel-nav { display: flex; gap: 14px; position: absolute; right: 0; bottom: 0; background: var(--bg); }
-.reel-nav button { padding: 0 4px; border: 0; background: none; font: inherit; font-size: 16px; line-height: 1; color: var(--ink); cursor: pointer; }
+.reel-nav button { padding: 0 4px; border: 0; background: none; font: inherit; font-size: 16px; font-weight: 700; -webkit-text-stroke: 0.8px currentColor; line-height: 1; color: var(--ink); cursor: pointer; }
 .reel-nav button:disabled { color: var(--line); cursor: default; }
 .reel figcaption { padding-right: 70px; }
