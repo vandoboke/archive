@@ -10,6 +10,17 @@
 // Trong nội dung, dùng ngoặc kép cong “ ” thay cho ngoặc thẳng.
 const WRITINGS = [
   {
+    no: "W033",
+    year: "2026",
+    title: "PSYPER LAB: Lại Diệu Hà’s psychodrama therapy laboratories",
+    format: "Essay",
+    language: "EN / VI",
+    publication: "*PSYPER LAB: The Society of the Spectacle*, exhibition catalogue",
+    page: "psyper-lab.html",
+    publisher: "Galerie Quynh",
+    link: "https://drive.google.com/file/d/1Xjddjd5TAfnmj4VQxqJJBnlHHL8WM-iU/view"
+  },
+  {
     no: "W032",
     year: "2026",
     title: "White Noise: A proposal on looking",
@@ -182,7 +193,7 @@ const WRITINGS = [
     format: "Essay",
     language: "EN / VI",
     publication: "*Like the Moon in a Night Sky 2022*",
-    publisher: "TPD",
+    publisher: "Centre for Assistance and Development of Movie Talent (TPD Centre)",
     link: ""
   },
   {
