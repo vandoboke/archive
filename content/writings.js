@@ -1,16 +1,17 @@
 // WRITINGS
 // Sửa chữ nằm giữa hai dấu ngoặc kép "...". Bài mới nhất nằm trên cùng.
-// format: "Essay", "Exhibition text", "Program text", "Review", "Conversation", "Letter" hoặc "Picture book".
+// format: "Essay", "Exhibition text", "Program text", "Review", "Conversation", "Letter", "Talk" hoặc "Picture book".
 // language: ngôn ngữ của bài, ví dụ "EN", "VI", "EN / VI". Để "" nếu chưa rõ.
-// publication: ấn phẩm đăng bài (sách, tạp chí, brochure…).  publisher: nơi xuất bản. Để "" nếu là bài viết độc lập (trang sẽ hiện N/A).
+// publication: ấn phẩm đăng bài (sách, tạp chí, brochure…) hoặc sự kiện có bài talk.  publisher: nơi xuất bản hoặc bên tổ chức. Để "" nếu là bài viết độc lập (trang sẽ hiện N/A).
 //   Chữ nằm giữa hai dấu * sẽ in nghiêng, ví dụ "*Tên ấn phẩm*, ed. Tên người".
 // in:    số P của ấn phẩm trong content/publications.js, nếu bài nằm trong một ấn phẩm ở đó. Bỏ trống nếu không có.
 // page:  trang hoặc file mà tên ấn phẩm dẫn tới, khi ấn phẩm không có trong content/publications.js. Bỏ trống nếu không có.
+// also:  sự kiện thứ hai của cùng một bài talk (publication, page, publisher riêng). Bỏ trống nếu không có.
 // link:  đường dẫn tới bài viết. Để "" nếu không có.
 // Trong nội dung, dùng ngoặc kép cong “ ” thay cho ngoặc thẳng.
 const WRITINGS = [
   {
-    no: "W033",
+    no: "W034",
     year: "2026",
     title: "PSYPER LAB: Lại Diệu Hà’s psychodrama therapy laboratories",
     format: "Essay",
@@ -21,7 +22,7 @@ const WRITINGS = [
     link: "https://drive.google.com/file/d/1Xjddjd5TAfnmj4VQxqJJBnlHHL8WM-iU/view"
   },
   {
-    no: "W032",
+    no: "W033",
     year: "2026",
     title: "White Noise: A proposal on looking",
     format: "Essay",
@@ -32,17 +33,17 @@ const WRITINGS = [
     link: "ccv-proceedings.html"
   },
   {
-    no: "W031",
+    no: "W032",
     year: "2026",
     title: "She lit my mouth without a word by Natalie Sasi Organ",
     format: "Exhibition text",
     language: "EN",
-    publication: "",
-    publisher: "ara contemporary, Jakarta",
+    publication: "Exhibition brochure",
+    publisher: "ara contemporary",
     link: "https://aracontemporary.id/detail-exhibition.php?id=41"
   },
   {
-    no: "W030",
+    no: "W031",
     year: "2026",
     title: "Hanoi Children’s Palace: A system hack",
     format: "Essay",
@@ -51,6 +52,17 @@ const WRITINGS = [
     in: "P007",
     publisher: "Rockbund Art Museum",
     link: "hcp-zine.html"
+  },
+  {
+    no: "W030",
+    year: "2026",
+    title: "Phụ Lục through whose eyes? An unfaithful translation",
+    format: "Talk",
+    language: "EN",
+    publication: "*The afterlives of live performance: To exhibit or not to exhibit?*",
+    page: "phu-luc.html",
+    publisher: "Nguyễn Art Foundation",
+    link: "https://nguyenartfoundation.com/education/the-afterlives-of-live-performance-to-exhibit-or-not-to-exhibit/"
   },
   {
     no: "W029",
@@ -118,10 +130,16 @@ const WRITINGS = [
     no: "W023",
     year: "2025",
     title: "Post-performance: Again, again, and again",
-    format: "Essay",
+    format: "Talk",
     language: "EN / VI",
-    publication: "*Translocal Performance Art Giswil 2025 & Photo Hanoi ’25*",
-    publisher: "",
+    publication: "*Translocal Performance Art Giswil 2025 – Im Handumdrehen*",
+    page: "https://performanceart-giswil.ch/en/2025-en/",
+    publisher: "Translocal Performance Art Giswil",
+    also: {
+      publication: "*Photo Hanoi ’25*",
+      page: "https://photohanoi.com/en/talk-when-photography-is-beyond-documentation/",
+      publisher: "Institut français du Vietnam"
+    },
     link: ""
   },
   {
@@ -140,7 +158,7 @@ const WRITINGS = [
     title: "Nurturing Artistic Frontiers: The Role of Independent Art Spaces in Shaping Vietnam’s Creative Landscape",
     format: "Essay",
     language: "EN",
-    publication: "*Vietnam in Motion* Web Dossier",
+    publication: "*Vietnam in Motion* Web Dossier, curated by Phuong Phan",
     publisher: "Heinrich Böll Stiftung Southeast Asia",
     link: "https://th.boell.org/en/2023/10/02/indie-art-spaces-vietnam"
   },
@@ -285,7 +303,7 @@ const WRITINGS = [
     title: "Domestic Bliss: A confessional bliss of a national tragedy",
     format: "Review",
     language: "EN",
-    publication: "",
+    publication: "Unpublished",
     publisher: "",
     link: "https://drive.google.com/file/d/1S3yObrRBl8ekBPMepdH9F1st6xrJpBXu/view"
   },

@@ -47,6 +47,9 @@ main { width: 100%; padding: 28px var(--side) 48px; }
 #writing-list .row { grid-template-columns: 44px 40px minmax(0, 1.9fr) 110px 62px minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 21px; }
 .row.head { padding-top: 0; padding-bottom: 8px; border-color: var(--ink); font-weight: 600; }
 .row:not(.head) .title { font-weight: 400; }
+/* Writings: bài talk có hai sự kiện, mỗi sự kiện một dòng cạnh bên tổ chức của nó */
+.row > .also { grid-column: 6; margin-top: 6px; }
+.row > .also.place { grid-column: 7; }
 .row .title a { text-decoration: underline; text-underline-offset: 3px; }
 .row em { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); }
 .row .dot { margin: 0; font-style: normal; font-weight: 600; color: var(--ink); }
@@ -183,6 +186,9 @@ a.card.file:hover h2 { text-decoration: none; }
   .row:not(.head) > .format, .row:not(.head) > .lang { grid-row: 4; font-size: 12px; color: var(--muted); }
   #writing-list .row > .format { grid-column: 2; }
   .row:not(.head) > .lang { grid-column: 3; }
+  .row.two:not(.head) > .format, .row.two:not(.head) > .lang { grid-row: 6; }
+  .row.two:not(.head) > .also { grid-column: 2 / -1; grid-row: 4; margin-top: 8px; }
+  .row.two:not(.head) > .also.place { grid-row: 5; margin-top: 3px; }
   .row > .lang:not(:empty)::before { content: "\a0· "; }
   .row > :empty, .row > .none { display: none; }
 }

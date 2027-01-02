@@ -79,15 +79,16 @@
 
   const writings = document.getElementById("writing-list");
   if (writings) {
-    table(writings, ["No.", "Year", "Title", "Format", "Language", "Publication", "Publisher"], WRITINGS.map(w =>
-      el("div", { class: "row" },
+    table(writings, ["No.", "Year", "Title", "Format", "Language", "Publication / Event", "Publisher / Organizer"], WRITINGS.map(w =>
+      el("div", { class: w.also ? "row two" : "row" },
         el("span", {}, w.no),
         el("span", {}, w.year),
         el("span", { class: "title" }, w.link ? el("a", { href: w.link }, w.title) : w.title, w.link && (/^https?:/.test(w.link) ? " ↗" : " →")),
         el("span", { class: "format" }, w.format),
         el("span", { class: "lang" }, w.language || ""),
         el("span", { class: w.publication ? "" : "none" }, ...inPublication(w)),
-        el("span", { class: "place" }, w.publisher))));
+        el("span", { class: "place" }, w.publisher),
+        ...(w.also ? [el("span", { class: "also" }, ...inPublication(w.also)), el("span", { class: "also place" }, w.also.publisher)] : []))));
   }
 
   // About: số chữ dưới bio, tự tính
